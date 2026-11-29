@@ -12,6 +12,7 @@ from models.financial_profile import FinancialProfile
 from models.transaction import Transaction
 from models.goal import Goal
 from models.budget import Budget
+from models.holding import Holding
 
 
 BACKEND_DIR = os.path.dirname(os.path.dirname(__file__))

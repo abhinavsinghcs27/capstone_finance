@@ -15,6 +15,8 @@ from services.risk_service import RiskIntelligenceService
 from services.tax_service import TaxService
 from services.subscription_service import SubscriptionService
 from services.db_migration_service import DBMigrationService
+from services.portfolio_parser import PortfolioParserService
+from services.portfolio_service import PortfolioService
 
 profile_bp = Blueprint("profile", __name__)
 
@@ -84,6 +86,79 @@ def upload_statement():
                 os.remove(file_path)
             except Exception:
                 pass
+
+
+# ------------------------------------------------------------
+# Broker Portfolio (Groww / Upstox / Zerodha) Endpoints
+# ------------------------------------------------------------
+
+@profile_bp.route("/portfolio/upload", methods=["POST"])
+def upload_portfolio():
+    if "file" not in request.files:
+        return jsonify({"success": False, "message": "No file uploaded in the request"}), 400
+
+    file = request.files["file"]
+    if not file or not file.filename:
+        return jsonify({"success": False, "message": "No file selected"}), 400
+
+    allowed_exts = {".csv", ".xlsx", ".xls"}
+    ext = os.path.splitext(file.filename)[1].lower()
+    if ext not in allowed_exts:
+        return jsonify({"success": False, "message": f"Unsupported format '{ext}'. Please upload a CSV or Excel (.xlsx, .xls) holdings report."}), 400
+
+    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+    filename = secure_filename(file.filename)
+    file_path = os.path.join(UPLOAD_FOLDER, filename)
+    file.save(file_path)
+
+    try:
+        result = PortfolioParserService.parse(file_path)
+        return jsonify(result), 200
+    except Exception as e:
+        return jsonify({"success": False, "message": f"Failed to parse portfolio: {str(e)}"}), 400
+    finally:
+        if os.path.exists(file_path):
+            try:
+                os.remove(file_path)
+            except Exception:
+                pass
+
+
+@profile_bp.route("/portfolio/sync", methods=["POST"])
+def sync_portfolio():
+    data = request.get_json() or {}
+    email = data.get("email", "").strip().lower()
+    holdings = data.get("holdings", [])
+    broker = data.get("broker", "Groww")
+    replace = data.get("replace", True)
+
+    if not email:
+        return jsonify({"success": False, "message": "User email is required to sync portfolio"}), 400
+    if not holdings:
+        return jsonify({"success": False, "message": "No holdings provided to sync"}), 400
+
+    result = PortfolioService.save_holdings(email=email, holdings_list=holdings, broker=broker, replace=replace)
+    status_code = 200 if result.get("success") else 400
+    return jsonify(result), status_code
+
+
+@profile_bp.route("/portfolio/holdings", methods=["GET"])
+def get_user_holdings():
+    email = request.args.get("email", "").strip().lower()
+    result = PortfolioService.get_holdings(email=email)
+    return jsonify(result), 200
+
+
+@profile_bp.route("/portfolio/holdings/<holding_id>", methods=["DELETE"])
+def delete_user_holding(holding_id):
+    email = request.args.get("email", "").strip().lower()
+    if not email:
+        return jsonify({"success": False, "message": "Email is required"}), 400
+
+    success = PortfolioService.delete_holding(email=email, holding_id=holding_id)
+    if success:
+        return jsonify({"success": True, "message": "Holding deleted successfully"}), 200
+    return jsonify({"success": False, "message": "Holding not found or could not be deleted"}), 404
 
 
 # ------------------------------------------------------------
