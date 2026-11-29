@@ -21,7 +21,9 @@ import {
   CreditCard,
   TrendingUp,
   ShieldCheck,
+  Mic,
 } from "lucide-react";
+import QuickExpenseLogger from "./QuickExpenseLogger";
 
 function Topbar() {
   const navigate = useNavigate();
@@ -37,6 +39,7 @@ function Topbar() {
 
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showQuickLogger, setShowQuickLogger] = useState(false);
 
   const [notifications, setNotifications] = useState([
     {
@@ -185,6 +188,17 @@ function Topbar() {
 
       {/* Right Actions */}
       <div className="ml-auto flex items-center gap-2">
+        {/* Quick Log Button */}
+        <button
+          type="button"
+          onClick={() => setShowQuickLogger(true)}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-600 transition hover:bg-emerald-500/20 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-400"
+          title="Quick Expense & Income Logger (Voice or Text)"
+        >
+          <Mic size={14} className="animate-pulse text-emerald-600 dark:text-emerald-400" />
+          <span className="hidden sm:inline">Quick Log</span>
+        </button>
+
         {/* Theme */}
         <button
           type="button"
@@ -525,6 +539,12 @@ function Topbar() {
           )}
         </div>
       </div>
+
+      {/* Quick Expense & Income Logger Modal */}
+      <QuickExpenseLogger
+        isOpen={showQuickLogger}
+        onClose={() => setShowQuickLogger(false)}
+      />
     </header>
   );
 }

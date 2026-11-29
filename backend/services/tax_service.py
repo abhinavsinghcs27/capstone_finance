@@ -227,3 +227,119 @@ class TaxService:
             "new_regime": new_res
         }
 
+    @classmethod
+    def calculate_capital_gains(cls, stcg_gains: float = 0.0, ltcg_gains: float = 0.0) -> Dict[str, Any]:
+        """
+        Calculates capital gains tax under Union Budget July 2024 revised rates:
+        - STCG (Sec 111A): Flat 20% (revised from 15%)
+        - LTCG (Sec 112A): 12.5% on gains exceeding ₹1,25,000 exemption limit (revised from 10% over 1L)
+        - Cess: 4% on total capital gains tax
+        """
+        stcg = max(0.0, float(stcg_gains))
+        ltcg = max(0.0, float(ltcg_gains))
+
+        stcg_tax = stcg * 0.20
+
+        ltcg_taxable = max(0.0, ltcg - 125000.0)
+        ltcg_tax = ltcg_taxable * 0.125
+
+        base_tax = stcg_tax + ltcg_tax
+        cess = base_tax * 0.04
+        total_tax = round(base_tax + cess, 2)
+
+        return {
+            "stcg_gains": round(stcg, 2),
+            "stcg_tax_rate": "20% (Budget 2024)",
+            "stcg_tax": round(stcg_tax, 2),
+            "ltcg_gains": round(ltcg, 2),
+            "ltcg_exemption_limit": 125000.0,
+            "ltcg_taxable": round(ltcg_taxable, 2),
+            "ltcg_tax_rate": "12.5% (Budget 2024)",
+            "ltcg_tax": round(ltcg_tax, 2),
+            "cess_4_pct": round(cess, 2),
+            "total_capital_gains_tax": total_tax
+        }
+
+    @classmethod
+    def auto_detect_deductions_from_ledger(cls, email: str) -> Dict[str, Any]:
+        """
+        Scans transaction ledger and portfolio holdings to automatically extract
+        80C, 80D, HRA, and Capital Gains for the user.
+        """
+        from services.transaction_service import TransactionService
+        from services.portfolio_service import PortfolioService
+        from services.profile_service import ProfileService
+
+        user_data = ProfileService.get_profile(email if email else None).get("user") or {}
+        txns = TransactionService.get_transactions(email)
+        holdings_res = PortfolioService.get_holdings(email)
+        holdings = holdings_res.get("holdings", [])
+
+        # 1. Detect Rent (HRA)
+        annual_rent = 0.0
+        for t in txns:
+            desc = str(t.get("description", "")).lower()
+            cat = str(t.get("category", "")).lower()
+            if "rent" in desc or "landlord" in desc or cat == "housing":
+                annual_rent += float(t.get("amount", 0.0))
+
+        # Extrapolate to annual if only a couple months recorded
+        if 0 < annual_rent < 100000:
+            annual_rent = annual_rent * 12
+
+        # 2. Detect 80C (Mutual funds, SIPs, ELSS, PF)
+        total_80c = 0.0
+        for t in txns:
+            desc = str(t.get("description", "")).lower()
+            cat = str(t.get("category", "")).lower()
+            if any(k in desc for k in ["sip", "elss", "mutual fund", "ppf", "provident", "lic"]) or cat == "investment":
+                total_80c += float(t.get("amount", 0.0))
+
+        # If sparse transactions, fall back to profile mutual funds / 12
+        if total_80c < 20000 and float(user_data.get("mutual_funds") or 0) > 0:
+            total_80c = min(150000.0, float(user_data.get("mutual_funds") or 0) * 0.25)
+
+        capped_80c = min(150000.0, max(total_80c, 0.0))
+
+        # 3. Detect 80D (Health insurance)
+        total_80d = 0.0
+        for t in txns:
+            desc = str(t.get("description", "")).lower()
+            if any(k in desc for k in ["health insurance", "mediclaim", "care health", "star health", "hdfc ergo", "medical"]):
+                total_80d += float(t.get("amount", 0.0))
+        if total_80d == 0:
+            total_80d = 25000.0  # Standard individual health cover
+
+        capped_80d = min(75000.0, total_80d)
+
+        # 4. Capital gains from holdings
+        total_gains = 0.0
+        for h in holdings:
+            inv = float(h.get("invested_amount") or 0.0)
+            cur = float(h.get("current_value") or 0.0)
+            if cur > inv:
+                total_gains += (cur - inv)
+
+        # Estimate 30% STCG and 70% LTCG
+        est_stcg = round(total_gains * 0.30, 2)
+        est_ltcg = round(total_gains * 0.70, 2)
+        cg_calc = cls.calculate_capital_gains(stcg_gains=est_stcg, ltcg_gains=est_ltcg)
+
+        monthly_income = float(user_data.get("monthly_income") or 0.0)
+        annual_gross = monthly_income * 12 if monthly_income > 0 else 1200000.0
+
+        return {
+            "success": True,
+            "gross_income": annual_gross,
+            "sec_80c": round(capped_80c, 2),
+            "sec_80d": round(capped_80d, 2),
+            "hra": round(annual_rent, 2),
+            "capital_gains": cg_calc,
+            "sources": {
+                "detected_rent_annual": round(annual_rent, 2),
+                "detected_80c_investments": round(total_80c, 2),
+                "detected_health_insurance": round(total_80d, 2),
+                "portfolio_unrealized_profit": round(total_gains, 2)
+            }
+        }
+

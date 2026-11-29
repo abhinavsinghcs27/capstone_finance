@@ -150,7 +150,35 @@ class SubscriptionService:
         upcoming_7_days.sort(key=lambda s: s["days_remaining"])
 
         liquid_cash = float(user.get("liquid_cash") or 0.0)
+        monthly_income = float(user.get("monthly_income") or 0.0)
         cashflow_tight = liquid_cash > 0 and (total_upcoming_7_days > liquid_cash * 0.7)
+
+        # AI Subscription Creep & Optimization Insights
+        insights = []
+        entertainment_subs = [s for s in detected_subs if s.get("category") in ["Entertainment", "Shopping & Media", "Software"]]
+        total_ent_cost = sum(s.get("amount", 0) for s in entertainment_subs)
+        if total_ent_cost > 1000:
+            insights.append({
+                "type": "creep_warning",
+                "title": "Entertainment & Digital Subscriptions Audit",
+                "message": f"You spend ₹{int(total_ent_cost):,}/mo across {len(entertainment_subs)} digital services. Annual potential savings: ₹{int(total_ent_cost * 12):,}.",
+                "severity": "medium"
+            })
+
+        if monthly_income > 0 and total_monthly_committed > (monthly_income * 0.40):
+            insights.append({
+                "type": "high_commitment",
+                "title": "High Fixed Commitment Ratio",
+                "message": f"Fixed recurring commitments take up {round((total_monthly_committed / monthly_income) * 100, 1)}% of your monthly income.",
+                "severity": "high"
+            })
+        else:
+            insights.append({
+                "type": "healthy",
+                "title": "Predictable Cash Outflow",
+                "message": f"Your recurring commitments are well-buffered against your monthly cash flow.",
+                "severity": "low"
+            })
 
         return {
             "success": True,
@@ -161,6 +189,7 @@ class SubscriptionService:
             "cashflow_tight": cashflow_tight,
             "liquid_cash": liquid_cash,
             "upcoming_7_days": upcoming_7_days,
-            "all_subscriptions": detected_subs
+            "all_subscriptions": detected_subs,
+            "insights": insights,
         }
 

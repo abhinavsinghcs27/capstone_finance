@@ -59,9 +59,11 @@ function Portfolio() {
   const [recommendationsData, setRecommendationsData] = useState(null);
   const [watchlist, setWatchlist] = useState([]);
   const [selectedRisk, setSelectedRisk] = useState("Moderate");
-  const [activeTab, setActiveTab] = useState("recommendations"); // 'recommendations' | 'watchlist' | 'holdings'
+  const [activeTab, setActiveTab] = useState("recommendations"); // 'recommendations' | 'watchlist' | 'holdings' | 'xray'
   const [isLoadingRecs, setIsLoadingRecs] = useState(true);
   const [searchWatchlist, setSearchWatchlist] = useState("");
+  const [xrayData, setXrayData] = useState(null);
+  const [isLoadingXray, setIsLoadingXray] = useState(false);
 
   // Modal states
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -69,6 +71,24 @@ function Portfolio() {
   const [form, setForm] = useState(emptyForm);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatPrompt, setChatPrompt] = useState("");
+
+  const fetchXrayData = async () => {
+    setIsLoadingXray(true);
+    try {
+      const savedUser = JSON.parse(localStorage.getItem("user") || "{}");
+      const email = savedUser.email || "";
+      const res = await api.get("/user-data/portfolio/xray", {
+        params: email ? { email } : {},
+      });
+      if (res.data?.success) {
+        setXrayData(res.data);
+      }
+    } catch (err) {
+      console.error("Failed to load portfolio xray:", err);
+    } finally {
+      setIsLoadingXray(false);
+    }
+  };
 
   const fetchHoldings = async (email) => {
     try {
@@ -495,11 +515,12 @@ function Portfolio() {
       {/* TAB CONTROLS */}
       {/* ====================================================== */}
       <div className="mb-6 flex flex-col gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {[
             { id: "recommendations", label: "AI Recommendations", icon: Sparkles },
             { id: "watchlist", label: "Live Technical Screener", icon: BarChart2 },
             { id: "holdings", label: "My Holdings & Allocation", icon: PieChart },
+            { id: "xray", label: "Portfolio X-Ray", icon: ShieldCheck },
           ].map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -507,7 +528,12 @@ function Portfolio() {
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  if (tab.id === "xray") {
+                    fetchXrayData();
+                  }
+                }}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
                   isActive
                     ? "bg-[#07111f] text-white shadow-sm dark:bg-emerald-600 dark:text-white"
@@ -897,6 +923,229 @@ function Portfolio() {
                 </div>
               )}
             </div>
+          </div>
+        )}
+
+        {/* ====================================================== */}
+        {/* TAB 4: PORTFOLIO X-RAY & DEEP AUDIT */}
+        {/* ====================================================== */}
+        {activeTab === "xray" && (
+          <div className="space-y-6">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 className="text-lg font-bold text-[#07111f] dark:text-white flex items-center gap-2">
+                  <ShieldCheck size={20} className="text-emerald-600 dark:text-emerald-400" />
+                  Portfolio X-Ray & Risk Decomposition
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Analyze sector exposure, single-asset concentration, stock-fund overlap, and passive dividend generation.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={fetchXrayData}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition"
+              >
+                <RefreshCw size={13} className={isLoadingXray ? "animate-spin text-emerald-600" : ""} />
+                Refresh X-Ray
+              </button>
+            </div>
+
+            {isLoadingXray ? (
+              <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-[#0c1626]">
+                <RefreshCw className="h-8 w-8 animate-spin text-emerald-600 dark:text-emerald-400" />
+                <p className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                  Decomposing holdings across NSE sectors & mutual fund holdings...
+                </p>
+              </div>
+            ) : xrayData ? (
+              <div className="space-y-6">
+                {/* Top Metrics Cards */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+                    <span className="text-xs font-semibold uppercase text-slate-400">Diversification Score</span>
+                    <div className="mt-2 flex items-baseline gap-2">
+                      <p className="text-3xl font-extrabold text-[#07111f] dark:text-white">
+                        {xrayData.diversification_score}
+                      </p>
+                      <span className="text-xs text-slate-400">/ 100</span>
+                    </div>
+                    <span
+                      className={`mt-2 inline-block rounded-md px-2 py-0.5 text-[11px] font-bold ${
+                        xrayData.diversification_score >= 80
+                          ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                          : xrayData.diversification_score >= 60
+                          ? "bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300"
+                          : "bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300"
+                      }`}
+                    >
+                      {xrayData.diversification_status}
+                    </span>
+                  </div>
+
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+                    <span className="text-xs font-semibold uppercase text-slate-400">Projected Annual Dividend</span>
+                    <p className="mt-2 text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
+                      {formatCurrency(xrayData.projected_annual_dividends)}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-400">
+                      Est. Yield: {xrayData.dividend_yield_pct}% / yr passive cashflow
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+                    <span className="text-xs font-semibold uppercase text-slate-400">Concentration Exposure</span>
+                    <p className="mt-2 text-3xl font-extrabold text-[#07111f] dark:text-white">
+                      {xrayData.concentration_alerts?.length || 0}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-400">
+                      {xrayData.concentration_alerts?.length > 0 ? "Single-asset weightings > 18%" : "Safe balanced allocations"}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+                    <span className="text-xs font-semibold uppercase text-slate-400">Stock & Fund Overlaps</span>
+                    <p className="mt-2 text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">
+                      {xrayData.overlaps?.length || 0}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-400">Duplicate underlying stocks identified</p>
+                  </div>
+                </div>
+
+                {/* Sector Allocation Breakdown */}
+                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+                  <h4 className="text-sm font-bold text-[#07111f] dark:text-white mb-4 flex items-center justify-between">
+                    <span>Sector & Asset Class Diversification</span>
+                    <span className="text-xs font-medium text-slate-400">
+                      {xrayData.sector_breakdown?.length} Sectors Active
+                    </span>
+                  </h4>
+                  <div className="space-y-4">
+                    {xrayData.sector_breakdown?.map((sec, idx) => (
+                      <div key={idx} className="space-y-1.5">
+                        <div className="flex items-center justify-between text-xs font-semibold">
+                          <span className="text-slate-700 dark:text-slate-300">{sec.sector}</span>
+                          <span className="text-[#07111f] dark:text-white font-bold">
+                            {formatCurrency(sec.amount)} ({sec.weight_pct}%)
+                          </span>
+                        </div>
+                        <div className="h-2.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                          <div
+                            className={`h-full rounded-full transition-all duration-500 ${
+                              sec.weight_pct > 35
+                                ? "bg-amber-500"
+                                : idx % 2 === 0
+                                ? "bg-emerald-500"
+                                : "bg-indigo-500"
+                            }`}
+                            style={{ width: `${Math.min(100, sec.weight_pct)}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Overlaps & Concentration Warnings */}
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                  {/* Concentration Alerts */}
+                  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+                    <h4 className="text-sm font-bold text-[#07111f] dark:text-white mb-4 flex items-center gap-2">
+                      <AlertTriangle size={16} className="text-amber-500" />
+                      Single-Holding Concentration Warnings
+                    </h4>
+                    {xrayData.concentration_alerts?.length > 0 ? (
+                      <div className="space-y-3">
+                        {xrayData.concentration_alerts.map((alert, idx) => (
+                          <div
+                            key={idx}
+                            className={`rounded-2xl border p-3.5 text-xs ${
+                              alert.severity === "high"
+                                ? "border-rose-200 bg-rose-50/70 text-rose-900 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-200"
+                                : "border-amber-200 bg-amber-50/70 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-200"
+                            }`}
+                          >
+                            <p className="font-bold mb-0.5">{alert.holding_name} ({alert.weight_pct}%)</p>
+                            <p className="text-[11px] opacity-90">{alert.message}</p>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="py-6 text-center text-xs text-slate-400">
+                        No concentration risks detected. Portfolio is well distributed!
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Stock vs Mutual Fund Overlap */}
+                  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+                    <h4 className="text-sm font-bold text-[#07111f] dark:text-white mb-4 flex items-center gap-2">
+                      <PieChart size={16} className="text-indigo-500" />
+                      Stock & Mutual Fund Duplication Radar
+                    </h4>
+                    {xrayData.overlaps?.length > 0 ? (
+                      <div className="space-y-3">
+                        {xrayData.overlaps.map((overlap, idx) => (
+                          <div
+                            key={idx}
+                            className="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3.5 text-xs text-indigo-900 dark:border-indigo-900/50 dark:bg-indigo-950/40 dark:text-indigo-200"
+                          >
+                            <p className="font-bold mb-0.5">{overlap.fund_name}</p>
+                            <p className="text-[11px] opacity-90">{overlap.message}</p>
+                            <div className="mt-2 flex flex-wrap gap-1">
+                              {overlap.overlapping_equities?.map((eq, i) => (
+                                <span
+                                  key={i}
+                                  className="rounded-md bg-white/80 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-slate-900 dark:text-indigo-300"
+                                >
+                                  {eq}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="py-6 text-center text-xs text-slate-400">
+                        No unhealthy stock/fund duplications found in your current portfolio.
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Recommendations Banner */}
+                <div className="rounded-3xl border border-emerald-100 bg-emerald-50/60 p-6 text-xs text-emerald-950 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <h4 className="font-bold text-sm flex items-center gap-2 mb-2">
+                        <Sparkles size={16} className="text-emerald-600 dark:text-emerald-400" />
+                        Artha Portfolio Optimization Plan
+                      </h4>
+                      <ul className="space-y-1 text-slate-700 dark:text-slate-300">
+                        {xrayData.recommendations?.map((rec, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5">
+                            <span className="text-emerald-600 dark:text-emerald-400 font-bold">•</span>
+                            <span>{rec}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setChatPrompt("Give me a detailed portfolio rebalancing recommendation based on my current sector allocation and concentration risks.");
+                        setIsChatOpen(true);
+                      }}
+                      className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 transition"
+                    >
+                      <Bot size={15} />
+                      Discuss Rebalancing with Artha
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </div>
         )}
 

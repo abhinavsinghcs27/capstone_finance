@@ -44,6 +44,9 @@ export default function TaxSimulator() {
 
   // Result state
   const [taxResult, setTaxResult] = useState(null);
+  const [capitalGains, setCapitalGains] = useState(null);
+  const [isAutoDetecting, setIsAutoDetecting] = useState(false);
+  const [autoDetectNotice, setAutoDetectNotice] = useState("");
 
   const user = JSON.parse(localStorage.getItem("user") || "{}");
   const email = user.email || "";
@@ -102,6 +105,52 @@ export default function TaxSimulator() {
     runSimulation(val);
   };
 
+  const handleAutoDetect = async () => {
+    setIsAutoDetecting(true);
+    setAutoDetectNotice("");
+    try {
+      const res = await api.get("/user-data/tax-calculator/auto-detect", {
+        params: email ? { email } : {},
+      });
+      if (res.data?.success) {
+        const detected80c = res.data.sec_80c || 0;
+        const detected80d = res.data.sec_80d || 0;
+        const detectedHra = res.data.hra || 0;
+        const detectedGross = res.data.gross_income || grossIncome;
+
+        setSec80c(detected80c);
+        setSec80d(detected80d);
+        setHra(detectedHra);
+        setGrossIncome(detectedGross);
+        if (res.data.capital_gains) {
+          setCapitalGains(res.data.capital_gains);
+        }
+
+        const payload = {
+          gross_income: Number(detectedGross),
+          sec_80c: Number(detected80c),
+          sec_80d: Number(detected80d),
+          hra: Number(detectedHra),
+          home_loan_interest_24b: Number(homeLoanInterest),
+          nps_80ccd_1b: Number(nps),
+          other_exemptions: Number(otherExemptions),
+          is_salaried: isSalaried,
+        };
+        const simRes = await api.post("/user-data/tax-calculator/simulate", payload);
+        if (simRes.data?.success) {
+          setTaxResult(simRes.data);
+        }
+        setAutoDetectNotice(
+          `Auto-synced ₹${formatCurrency(detected80c)} in 80C, ₹${formatCurrency(detectedHra)} in HRA, and ₹${formatCurrency(res.data.capital_gains?.total_capital_gains_tax || 0)} Capital Gains tax from your ledger & holdings!`
+        );
+      }
+    } catch (err) {
+      console.error("Auto-detect failed:", err);
+    } finally {
+      setIsAutoDetecting(false);
+    }
+  };
+
   const handleAskAITax = () => {
     const prompt = `I have a gross annual salary of ${formatCurrency(grossIncome)}. Under the Old Regime I have ₹${sec80c} in 80C, ₹${sec80d} in 80D, and ₹${homeLoanInterest} in Home Loan interest. Currently, the ${taxResult?.recommended_regime || "New Regime"} is recommended. What specific tax-saving investments or structuring strategies can I implement to minimize my tax liability legally under Indian tax laws?`;
     setChatPrompt(prompt);
@@ -138,15 +187,33 @@ export default function TaxSimulator() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleAskAITax}
-          className="inline-flex items-center gap-2 self-start rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-[#07111f] shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 md:self-auto"
-        >
-          <Bot size={16} />
-          Ask AI Tax Strategist
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={handleAutoDetect}
+            disabled={isAutoDetecting}
+            className="inline-flex items-center gap-2 self-start rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-4 py-2.5 text-xs font-bold text-emerald-300 shadow-sm transition hover:bg-emerald-500/30 md:self-auto disabled:opacity-50"
+          >
+            <Sparkles size={15} className={isAutoDetecting ? "animate-spin" : ""} />
+            {isAutoDetecting ? "Syncing..." : "Auto-Sync from Ledger & Portfolio"}
+          </button>
+          <button
+            type="button"
+            onClick={handleAskAITax}
+            className="inline-flex items-center gap-2 self-start rounded-xl bg-emerald-500 px-4 py-2.5 text-xs font-bold text-[#07111f] shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400 md:self-auto"
+          >
+            <Bot size={16} />
+            Ask AI Tax Strategist
+          </button>
+        </div>
       </div>
+
+      {autoDetectNotice && (
+        <div className="flex items-center gap-2.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-semibold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+          <CheckCircle2 size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <span>{autoDetectNotice}</span>
+        </div>
+      )}
 
       {/* Recommended Verdict Banner */}
       {taxResult && (
@@ -159,24 +226,24 @@ export default function TaxSimulator() {
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
                 <CheckCircle2 size={13} /> Recommended: {taxResult.recommended_regime}
               </span>
-              <h2 className="text-xl font-extrabold text-[#07111f]">
+              <h2 className="text-xl font-extrabold text-[#07111f] dark:text-white">
                 {taxResult.headline}
               </h2>
-              <p className="text-xs text-slate-600 max-w-3xl leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
                 {taxResult.reason}
               </p>
             </div>
 
-            <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-2xl p-4 shrink-0 shadow-sm">
+            <div className="flex items-center gap-3 bg-white dark:bg-[#0c1626] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shrink-0 shadow-sm">
               <div className="text-right">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Net Tax Delta</p>
-                <p className="text-2xl font-black text-emerald-600">
+                <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
                   {taxResult.annual_savings > 0 ? `+${formatCurrency(taxResult.annual_savings)}` : "₹0"}
                 </p>
-                <p className="text-[10px] text-slate-500">annual savings</p>
+                <p className="text-[10px] text-slate-500 dark:text-slate-400">annual savings</p>
               </div>
             </div>
           </div>
@@ -186,16 +253,16 @@ export default function TaxSimulator() {
       {/* Main Grid: Inputs Simulator & Side-by-Side Comparison */}
       <div className="grid gap-6 lg:grid-cols-[1.1fr_1.9fr]">
         {/* Left Column: Interactive Input Controls */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm space-y-6 dark:border-slate-800 dark:bg-[#0c1626]">
+          <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Custom Parameter Simulation</p>
-              <h3 className="text-lg font-bold text-[#07111f]">Income & Deductions</h3>
+              <h3 className="text-lg font-bold text-[#07111f] dark:text-white">Income & Deductions</h3>
             </div>
             <button
               type="button"
               onClick={() => runSimulation()}
-              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700"
+              className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
             >
               <RefreshCw size={13} className={isSimulating ? "animate-spin" : ""} />
               Recalculate
@@ -204,9 +271,9 @@ export default function TaxSimulator() {
 
           {/* Gross Annual Income */}
           <div className="space-y-2">
-            <div className="flex justify-between items-center text-xs font-bold text-slate-700">
+            <div className="flex justify-between items-center text-xs font-bold text-slate-700 dark:text-slate-300">
               <label htmlFor="gross-income">Gross Annual Salary / Inflow</label>
-              <span className="font-extrabold text-emerald-700 font-mono text-sm">
+              <span className="font-extrabold text-emerald-600 dark:text-emerald-400 font-mono text-sm">
                 {formatCurrency(grossIncome)}
               </span>
             </div>
@@ -218,7 +285,7 @@ export default function TaxSimulator() {
               step="50000"
               value={grossIncome}
               onChange={(e) => handleGrossSlider(Number(e.target.value))}
-              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-emerald-600"
+              className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 dark:bg-slate-800 accent-emerald-600"
             />
             <div className="flex justify-between text-[10px] text-slate-400">
               <span>₹3 Lakh</span>
@@ -228,10 +295,10 @@ export default function TaxSimulator() {
           </div>
 
           {/* Salaried Toggle */}
-          <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs">
+          <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-900/60 p-3 text-xs">
             <div>
-              <span className="font-bold text-[#07111f]">Salaried Employee</span>
-              <p className="text-[11px] text-slate-500">Eligible for Standard Deduction (₹75k New / ₹50k Old)</p>
+              <span className="font-bold text-[#07111f] dark:text-white">Salaried Employee</span>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">Eligible for Standard Deduction (₹75k New / ₹50k Old)</p>
             </div>
             <input
               type="checkbox"
@@ -364,8 +431,8 @@ export default function TaxSimulator() {
             <div
               className={`rounded-3xl border p-6 shadow-sm transition-all relative ${
                 isNewBetter
-                  ? "border-emerald-500 bg-white ring-2 ring-emerald-500/20"
-                  : "border-slate-200 bg-white"
+                  ? "border-emerald-500 bg-white ring-2 ring-emerald-500/20 dark:border-emerald-500/60 dark:bg-[#0c1626]"
+                  : "border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0c1626]"
               }`}
             >
               {isNewBetter && (
@@ -374,68 +441,68 @@ export default function TaxSimulator() {
                 </span>
               )}
 
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Default Regime</span>
-                  <h3 className="text-lg font-black text-[#07111f]">New Tax Regime</h3>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Default Regime</span>
+                  <h3 className="text-lg font-black text-[#07111f] dark:text-white">New Tax Regime</h3>
                   <p className="text-[11px] text-slate-400">Sec 115BAC (Budget 2024 Slabs)</p>
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-slate-400">Effective Rate</p>
-                  <p className="text-base font-bold text-slate-800">{newReg.effective_tax_rate}%</p>
+                  <p className="text-base font-bold text-slate-800 dark:text-slate-200">{newReg.effective_tax_rate}%</p>
                 </div>
               </div>
 
               {/* Total Payable Stat */}
-              <div className="my-5 rounded-2xl bg-slate-50 p-4 text-center">
-                <span className="text-xs font-semibold text-slate-500">Total Tax Payable (inc. 4% Cess)</span>
-                <p className="mt-1 text-3xl font-black text-[#07111f]">
+              <div className="my-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 p-4 text-center">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Tax Payable (inc. 4% Cess)</span>
+                <p className="mt-1 text-3xl font-black text-[#07111f] dark:text-white">
                   {formatCurrency(newReg.total_tax)}
                 </p>
                 {newReg.rebate_87a > 0 && (
-                  <p className="mt-1 text-[11px] font-bold text-emerald-600">
+                  <p className="mt-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
                     🎉 ₹{newReg.rebate_87a.toLocaleString("en-IN")} Rebate u/s 87A applied (Zero Tax!)
                   </p>
                 )}
               </div>
 
               {/* Breakdown Rows */}
-              <div className="space-y-2 text-xs divide-y divide-slate-100">
-                <div className="flex justify-between py-1.5 text-slate-600">
+              <div className="space-y-2 text-xs divide-y divide-slate-100 dark:divide-slate-800">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Gross Salary</span>
-                  <span className="font-semibold text-slate-900">{formatCurrency(newReg.gross_income)}</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">{formatCurrency(newReg.gross_income)}</span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Standard Deduction</span>
-                  <span className="font-semibold text-emerald-600">-{formatCurrency(newReg.standard_deduction)}</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">-{formatCurrency(newReg.standard_deduction)}</span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Chapter VI-A Deductions</span>
                   <span className="text-slate-400 italic">Not Allowed</span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600 font-bold">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300 font-bold">
                   <span>Taxable Income</span>
-                  <span className="text-slate-900">{formatCurrency(newReg.taxable_income)}</span>
+                  <span className="text-slate-900 dark:text-white">{formatCurrency(newReg.taxable_income)}</span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Base Tax</span>
                   <span>{formatCurrency(newReg.base_tax)}</span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Health & Edu Cess (4%)</span>
                   <span>{formatCurrency(newReg.cess_4_pct)}</span>
                 </div>
               </div>
 
               {/* Slabs breakdown */}
-              <div className="mt-5 border-t border-slate-100 pt-4">
+              <div className="mt-5 border-t border-slate-100 dark:border-slate-800 pt-4">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Applied Slabs</p>
                 <div className="space-y-1.5 text-[11px]">
                   {newReg.slab_breakdown?.length === 0 ? (
                     <p className="text-slate-400 italic">No tax applicable in any slab.</p>
                   ) : (
                     newReg.slab_breakdown?.map((s, idx) => (
-                      <div key={idx} className="flex justify-between text-slate-600">
+                      <div key={idx} className="flex justify-between text-slate-600 dark:text-slate-300">
                         <span>{s.slab}</span>
                         <span className="font-mono font-medium">{formatCurrency(s.tax)}</span>
                       </div>
@@ -449,8 +516,8 @@ export default function TaxSimulator() {
             <div
               className={`rounded-3xl border p-6 shadow-sm transition-all relative ${
                 !isNewBetter
-                  ? "border-indigo-500 bg-white ring-2 ring-indigo-500/20"
-                  : "border-slate-200 bg-white"
+                  ? "border-indigo-500 bg-white ring-2 ring-indigo-500/20 dark:border-indigo-500/60 dark:bg-[#0c1626]"
+                  : "border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0c1626]"
               }`}
             >
               {!isNewBetter && (
@@ -459,70 +526,70 @@ export default function TaxSimulator() {
                 </span>
               )}
 
-              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Optional Regime</span>
-                  <h3 className="text-lg font-black text-[#07111f]">Old Tax Regime</h3>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Optional Regime</span>
+                  <h3 className="text-lg font-black text-[#07111f] dark:text-white">Old Tax Regime</h3>
                   <p className="text-[11px] text-slate-400">With 80C, 80D, HRA & Home Loan</p>
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-slate-400">Effective Rate</p>
-                  <p className="text-base font-bold text-slate-800">{oldReg.effective_tax_rate}%</p>
+                  <p className="text-base font-bold text-slate-800 dark:text-slate-200">{oldReg.effective_tax_rate}%</p>
                 </div>
               </div>
 
               {/* Total Payable Stat */}
-              <div className="my-5 rounded-2xl bg-slate-50 p-4 text-center">
-                <span className="text-xs font-semibold text-slate-500">Total Tax Payable (inc. 4% Cess)</span>
-                <p className="mt-1 text-3xl font-black text-[#07111f]">
+              <div className="my-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 p-4 text-center">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Tax Payable (inc. 4% Cess)</span>
+                <p className="mt-1 text-3xl font-black text-[#07111f] dark:text-white">
                   {formatCurrency(oldReg.total_tax)}
                 </p>
                 {oldReg.rebate_87a > 0 && (
-                  <p className="mt-1 text-[11px] font-bold text-emerald-600">
+                  <p className="mt-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
                     🎉 ₹{oldReg.rebate_87a.toLocaleString("en-IN")} Rebate u/s 87A applied!
                   </p>
                 )}
               </div>
 
               {/* Breakdown Rows */}
-              <div className="space-y-2 text-xs divide-y divide-slate-100">
-                <div className="flex justify-between py-1.5 text-slate-600">
+              <div className="space-y-2 text-xs divide-y divide-slate-100 dark:divide-slate-800">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Gross Salary</span>
-                  <span className="font-semibold text-slate-900">{formatCurrency(oldReg.gross_income)}</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">{formatCurrency(oldReg.gross_income)}</span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Standard Deduction</span>
-                  <span className="font-semibold text-emerald-600">-{formatCurrency(oldReg.standard_deduction)}</span>
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">-{formatCurrency(oldReg.standard_deduction)}</span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Chapter VI-A Deductions Claimed</span>
-                  <span className="font-semibold text-emerald-600">
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                     -{formatCurrency((oldReg.deductions?.total_deductions || 0) - (oldReg.standard_deduction || 0))}
                   </span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600 font-bold">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300 font-bold">
                   <span>Taxable Income</span>
-                  <span className="text-slate-900">{formatCurrency(oldReg.taxable_income)}</span>
+                  <span className="text-slate-900 dark:text-white">{formatCurrency(oldReg.taxable_income)}</span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Base Tax</span>
                   <span>{formatCurrency(oldReg.base_tax)}</span>
                 </div>
-                <div className="flex justify-between py-1.5 text-slate-600">
+                <div className="flex justify-between py-1.5 text-slate-600 dark:text-slate-300">
                   <span>Health & Edu Cess (4%)</span>
                   <span>{formatCurrency(oldReg.cess_4_pct)}</span>
                 </div>
               </div>
 
               {/* Slabs breakdown */}
-              <div className="mt-5 border-t border-slate-100 pt-4">
+              <div className="mt-5 border-t border-slate-100 dark:border-slate-800 pt-4">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Applied Slabs</p>
                 <div className="space-y-1.5 text-[11px]">
                   {oldReg.slab_breakdown?.length === 0 ? (
                     <p className="text-slate-400 italic">No tax applicable in any slab.</p>
                   ) : (
                     oldReg.slab_breakdown?.map((s, idx) => (
-                      <div key={idx} className="flex justify-between text-slate-600">
+                      <div key={idx} className="flex justify-between text-slate-600 dark:text-slate-300">
                         <span>{s.slab}</span>
                         <span className="font-mono font-medium">{formatCurrency(s.tax)}</span>
                       </div>
@@ -533,13 +600,66 @@ export default function TaxSimulator() {
             </div>
           </div>
 
+          {/* Capital Gains Tax Engine (Budget 2024-25 Revised Rates) */}
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0c1626] space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-2 dark:border-slate-800">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                  Union Budget 2024–25 Updates
+                </span>
+                <h4 className="text-base font-bold text-[#07111f] dark:text-white flex items-center gap-2">
+                  <TrendingDown size={18} className="text-emerald-600 dark:text-emerald-400" />
+                  Equity Capital Gains Tax Simulator
+                </h4>
+              </div>
+              <span className="rounded-lg bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800">
+                LTCG Exemption: ₹1,25,000 / yr
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/60">
+                <span className="font-semibold text-slate-500 dark:text-slate-400">STCG (Short-Term &lt; 1 yr)</span>
+                <p className="text-xl font-black text-[#07111f] dark:text-white mt-1">
+                  {formatCurrency(capitalGains?.stcg_gains || 0)}
+                </p>
+                <div className="mt-2 flex justify-between text-[11px] text-slate-400">
+                  <span>Rate: 20% (Sec 111A)</span>
+                  <span className="font-bold text-rose-600 dark:text-rose-400">
+                    Tax: {formatCurrency(capitalGains?.stcg_tax || 0)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/60">
+                <span className="font-semibold text-slate-500 dark:text-slate-400">LTCG (Long-Term &gt; 1 yr)</span>
+                <p className="text-xl font-black text-[#07111f] dark:text-white mt-1">
+                  {formatCurrency(capitalGains?.ltcg_gains || 0)}
+                </p>
+                <div className="mt-2 flex justify-between text-[11px] text-slate-400">
+                  <span>Rate: 12.5% over ₹1.25L</span>
+                  <span className="font-bold text-rose-600 dark:text-rose-400">
+                    Tax: {formatCurrency(capitalGains?.ltcg_tax || 0)}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-1 text-xs">
+              <span className="text-slate-400">Total Estimated Capital Gains Tax (inc. 4% cess):</span>
+              <span className="text-sm font-extrabold text-[#07111f] dark:text-white">
+                {formatCurrency(capitalGains?.total_capital_gains_tax || 0)}
+              </span>
+            </div>
+          </div>
+
           {/* Educational Tax Planning Tip Box */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs text-slate-600 space-y-2">
-            <div className="flex items-center gap-2 font-bold text-[#07111f]">
-              <Info size={16} className="text-emerald-600" />
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 text-xs text-slate-600 space-y-2 dark:border-slate-800 dark:bg-[#0c1626] dark:text-slate-300">
+            <div className="flex items-center gap-2 font-bold text-[#07111f] dark:text-white">
+              <Info size={16} className="text-emerald-600 dark:text-emerald-400" />
               <span>How to Choose: The Breakeven Deduction Rule</span>
             </div>
-            <p className="leading-relaxed">
+            <p className="leading-relaxed text-slate-500 dark:text-slate-400">
               If your total deductions (80C + 80D + HRA + Home Loan Interest + Standard Deduction) exceed <strong>₹3,75,000 to ₹4,25,000</strong> per year, the <strong>Old Tax Regime</strong> usually yields higher savings. If your deductions are below this threshold, the <strong>New Tax Regime</strong> is more lucrative and eliminates paperwork proofs.
             </p>
           </div>

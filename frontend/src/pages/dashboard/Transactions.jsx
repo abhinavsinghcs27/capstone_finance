@@ -15,8 +15,10 @@ import {
   AlertCircle,
   Sparkles,
   Download,
+  Mic,
 } from "lucide-react";
 import api from "../../services/api";
+import QuickExpenseLogger from "../../components/common/QuickExpenseLogger";
 
 const categories = [
   "Income",
@@ -123,6 +125,7 @@ function Transactions() {
   const [categoryFilter, setCategoryFilter] = useState("all");
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isVoiceModalOpen, setIsVoiceModalOpen] = useState(false);
   const [form, setForm] = useState(getDefaultForm());
   const [deleteId, setDeleteId] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -546,6 +549,16 @@ function Transactions() {
                 </div>
               )}
             </div>
+
+            <button
+              type="button"
+              onClick={() => setIsVoiceModalOpen(true)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-600 transition hover:bg-emerald-500/20 dark:border-emerald-500/40 dark:bg-emerald-950/40 dark:text-emerald-400"
+              title="Voice / Natural Language Quick Add"
+            >
+              <Mic size={17} className="animate-pulse text-emerald-600 dark:text-emerald-400" />
+              Voice / Quick Add
+            </button>
 
             <button
               type="button"
@@ -1272,6 +1285,16 @@ function Transactions() {
           </div>
         </div>
       )}
+
+      {/* Quick Voice & Natural Language Logger */}
+      <QuickExpenseLogger
+        isOpen={isVoiceModalOpen}
+        onClose={() => setIsVoiceModalOpen(false)}
+        onTransactionAdded={(newTxn) => {
+          setTransactions((prev) => [newTxn, ...prev]);
+          showToast("Transaction added successfully!");
+        }}
+      />
     </div>
   );
 }

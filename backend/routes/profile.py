@@ -17,6 +17,7 @@ from services.subscription_service import SubscriptionService
 from services.db_migration_service import DBMigrationService
 from services.portfolio_parser import PortfolioParserService
 from services.portfolio_service import PortfolioService
+from services.portfolio_xray_service import PortfolioXRayService
 
 profile_bp = Blueprint("profile", __name__)
 
@@ -159,6 +160,14 @@ def delete_user_holding(holding_id):
     if success:
         return jsonify({"success": True, "message": "Holding deleted successfully"}), 200
     return jsonify({"success": False, "message": "Holding not found or could not be deleted"}), 404
+
+
+@profile_bp.route("/portfolio/xray", methods=["GET"])
+def get_portfolio_xray():
+    """GET /user-data/portfolio/xray?email=user@example.com"""
+    email = request.args.get("email", "").strip().lower()
+    xray = PortfolioXRayService.analyze_portfolio(email=email)
+    return jsonify(xray), 200
 
 
 # ------------------------------------------------------------
@@ -596,6 +605,28 @@ def simulate_tax():
         is_salaried=bool(data.get("is_salaried", True))
     )
     return jsonify(comparison), 200
+
+
+@profile_bp.route("/tax-calculator/auto-detect", methods=["GET"])
+def auto_detect_tax_deductions():
+    """GET /user-data/tax-calculator/auto-detect?email=user@example.com
+    Extracts 80C, 80D, HRA, and Capital Gains directly from ledger and holdings.
+    """
+    email = request.args.get("email", "").strip().lower()
+    result = TaxService.auto_detect_deductions_from_ledger(email=email)
+    return jsonify(result), 200
+
+
+@profile_bp.route("/tax-calculator/capital-gains", methods=["POST"])
+def calculate_capital_gains_route():
+    """POST /user-data/tax-calculator/capital-gains
+    Body: { stcg_gains: 45000, ltcg_gains: 180000 }
+    """
+    data = request.get_json() or {}
+    stcg = float(data.get("stcg_gains", 0.0))
+    ltcg = float(data.get("ltcg_gains", 0.0))
+    result = TaxService.calculate_capital_gains(stcg_gains=stcg, ltcg_gains=ltcg)
+    return jsonify({"success": True, "capital_gains": result}), 200
 
 
 # ------------------------------------------------------------

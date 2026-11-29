@@ -128,104 +128,104 @@ export default function Reports() {
       {/* Audit Score & Top Metrics */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {/* Score Card */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
           <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
             <span>Overall Audit Score</span>
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
                 audit.grade === "A"
-                  ? "bg-emerald-100 text-emerald-700"
+                  ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
                   : audit.grade === "B"
-                  ? "bg-blue-100 text-blue-700"
-                  : "bg-amber-100 text-amber-700"
+                  ? "bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300"
+                  : "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
               }`}
             >
               Grade {audit.grade || "B"}
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-3xl font-black text-[#07111f]">{audit.total_score || 0}</span>
+            <span className="text-3xl font-black text-[#07111f] dark:text-white">{audit.total_score || 0}</span>
             <span className="text-xs font-bold text-slate-400">/ 100</span>
           </div>
-          <p className="mt-1 text-xs font-medium text-slate-500">{audit.status_label || "Financial Posture Evaluated"}</p>
+          <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">{audit.status_label || "Financial Posture Evaluated"}</p>
         </div>
 
         {/* Net Monthly Cash Flow */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
           <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
             <span>Net Monthly Surplus</span>
             {cashFlow.net_surplus >= 0 ? (
-              <span className="flex items-center text-xs font-bold text-emerald-600">
+              <span className="flex items-center text-xs font-bold text-emerald-600 dark:text-emerald-400">
                 <ArrowUpRight size={14} /> Surplus
               </span>
             ) : (
-              <span className="flex items-center text-xs font-bold text-rose-600">
+              <span className="flex items-center text-xs font-bold text-rose-600 dark:text-rose-400">
                 <ArrowDownRight size={14} /> Deficit
               </span>
             )}
           </div>
-          <div className="mt-2 text-2xl font-black text-[#07111f]">
+          <div className="mt-2 text-2xl font-black text-[#07111f] dark:text-white">
             {formatCurrency(cashFlow.net_surplus)}
           </div>
-          <p className="mt-1 text-xs text-slate-500">
-            Savings Rate: <strong className="text-slate-800">{cashFlow.savings_rate}%</strong>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Savings Rate: <strong className="text-slate-800 dark:text-slate-200">{cashFlow.savings_rate}%</strong>
           </p>
         </div>
 
         {/* Emergency Runway */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
           <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
             <span>Emergency Runway</span>
-            <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-600">
+            <span className="rounded-full bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-300">
               Liquidity
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-1">
-            <span className="text-2xl font-black text-[#07111f]">
+            <span className="text-2xl font-black text-[#07111f] dark:text-white">
               {reportData?.key_ratios?.emergency_runway_months || 0}
             </span>
-            <span className="text-xs font-medium text-slate-500">Months Buffer</span>
+            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Months Buffer</span>
           </div>
-          <p className="mt-1 text-xs text-slate-500">
-            Target: <strong className="text-slate-800">6.0 Months</strong> of expenses
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Target: <strong className="text-slate-800 dark:text-slate-200">6.0 Months</strong> of expenses
           </p>
         </div>
 
         {/* Debt-to-Income Ratio */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
           <div className="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase">
             <span>Debt-to-Income (DTI)</span>
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                 (reportData?.key_ratios?.dti_ratio || 0) < 30
-                  ? "bg-emerald-100 text-emerald-700"
+                  ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
                   : (reportData?.key_ratios?.dti_ratio || 0) <= 40
-                  ? "bg-amber-100 text-amber-700"
-                  : "bg-rose-100 text-rose-700"
+                  ? "bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"
+                  : "bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
               }`}
             >
               {(reportData?.key_ratios?.dti_ratio || 0) < 30 ? "Safe" : "Elevated"}
             </span>
           </div>
-          <div className="mt-2 text-2xl font-black text-[#07111f]">
+          <div className="mt-2 text-2xl font-black text-[#07111f] dark:text-white">
             {reportData?.key_ratios?.dti_ratio || 0}%
           </div>
-          <p className="mt-1 text-xs text-slate-500">
-            Monthly Debt EMIs: <strong className="text-slate-800">{formatCurrency(cashFlow.debt_obligations)}</strong>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Monthly Debt EMIs: <strong className="text-slate-800 dark:text-slate-200">{formatCurrency(cashFlow.debt_obligations)}</strong>
           </p>
         </div>
       </div>
 
       {/* 4 Pillars Scoring */}
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
           <div>
-            <h3 className="text-base font-bold text-[#07111f]">4-Pillar Diagnostic Breakdown</h3>
-            <p className="text-xs text-slate-500">
+            <h3 className="text-base font-bold text-[#07111f] dark:text-white">4-Pillar Diagnostic Breakdown</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Mathematical scoring across the four foundational pillars of wealth durability.
             </p>
           </div>
-          <span className="rounded-xl bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 border border-slate-200">
+          <span className="rounded-xl bg-slate-50 dark:bg-slate-900/60 px-3 py-1.5 text-xs font-bold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
             Max 25 pts per pillar
           </span>
         </div>
@@ -234,15 +234,15 @@ export default function Reports() {
           {pillars.map((pillar, idx) => {
             const pct = Math.min(100, Math.round((pillar.score / pillar.max) * 100));
             return (
-              <div key={idx} className="rounded-2xl border border-slate-100 bg-slate-50/50 p-4">
+              <div key={idx} className="rounded-2xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-800">{pillar.name}</span>
-                  <span className="text-xs font-extrabold text-[#07111f]">
+                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200">{pillar.name}</span>
+                  <span className="text-xs font-extrabold text-[#07111f] dark:text-white">
                     {pillar.score} / {pillar.max} pts
                   </span>
                 </div>
 
-                <div className="mt-2.5 h-2.5 w-full rounded-full bg-slate-200 overflow-hidden">
+                <div className="mt-2.5 h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       pct >= 80 ? "bg-emerald-500" : pct >= 60 ? "bg-blue-500" : "bg-amber-500"
@@ -251,8 +251,8 @@ export default function Reports() {
                   />
                 </div>
 
-                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
-                  <span className="font-semibold text-slate-700">{pillar.status}</span>
+                <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                  <span className="font-semibold text-slate-700 dark:text-slate-300">{pillar.status}</span>
                   <span>{pct}% benchmark</span>
                 </div>
               </div>
@@ -264,47 +264,47 @@ export default function Reports() {
       {/* Cash Flow vs Balance Sheet Deep Dive */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Cash Flow Summary */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 className="text-base font-bold text-[#07111f] flex items-center gap-2">
-              <Wallet size={18} className="text-emerald-600" />
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h3 className="text-base font-bold text-[#07111f] dark:text-white flex items-center gap-2">
+              <Wallet size={18} className="text-emerald-600 dark:text-emerald-400" />
               Monthly Cash Inflow & Outflow
             </h3>
             <span className="text-xs font-bold text-slate-400">Monthly Run-rate</span>
           </div>
 
           <div className="mt-4 space-y-3">
-            <div className="flex items-center justify-between rounded-xl bg-emerald-50/50 p-3 text-xs">
-              <span className="font-semibold text-emerald-900">Total Monthly Inflows</span>
-              <span className="font-extrabold text-emerald-800">
+            <div className="flex items-center justify-between rounded-xl bg-emerald-50/50 dark:bg-emerald-950/40 p-3 text-xs">
+              <span className="font-semibold text-emerald-900 dark:text-emerald-300">Total Monthly Inflows</span>
+              <span className="font-extrabold text-emerald-800 dark:text-emerald-200">
                 {formatCurrency(cashFlow.monthly_inflow)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs">
-              <span className="text-slate-600">Fixed Essential Expenses</span>
-              <span className="font-bold text-slate-800">
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-900/50 p-3 text-xs">
+              <span className="text-slate-600 dark:text-slate-400">Fixed Essential Expenses</span>
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                 {formatCurrency(cashFlow.fixed_expenses)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs">
-              <span className="text-slate-600">Discretionary / Variable Spend</span>
-              <span className="font-bold text-slate-800">
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-900/50 p-3 text-xs">
+              <span className="text-slate-600 dark:text-slate-400">Discretionary / Variable Spend</span>
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                 {formatCurrency(cashFlow.variable_expenses)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs">
-              <span className="text-slate-600">Debt & EMI Payments</span>
-              <span className="font-bold text-slate-800">
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-900/50 p-3 text-xs">
+              <span className="text-slate-600 dark:text-slate-400">Debt & EMI Payments</span>
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                 {formatCurrency(cashFlow.debt_obligations)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between border-t border-slate-200 pt-3 text-xs">
-              <span className="font-bold text-slate-900">Total Monthly Outflows</span>
-              <span className="font-extrabold text-rose-600">
+            <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-3 text-xs">
+              <span className="font-bold text-slate-900 dark:text-white">Total Monthly Outflows</span>
+              <span className="font-extrabold text-rose-600 dark:text-rose-400">
                 {formatCurrency(cashFlow.total_outflow)}
               </span>
             </div>
@@ -312,47 +312,47 @@ export default function Reports() {
         </div>
 
         {/* Balance Sheet Net Worth */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h3 className="text-base font-bold text-[#07111f] flex items-center gap-2">
-              <TrendingUp size={18} className="text-blue-600" />
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h3 className="text-base font-bold text-[#07111f] dark:text-white flex items-center gap-2">
+              <TrendingUp size={18} className="text-blue-600 dark:text-blue-400" />
               Balance Sheet & Solvency
             </h3>
             <span className="text-xs font-bold text-slate-400">Net Position</span>
           </div>
 
           <div className="mt-4 space-y-3">
-            <div className="flex items-center justify-between rounded-xl bg-blue-50/50 p-3 text-xs">
-              <span className="font-semibold text-blue-900">Liquid Cash & Reserves</span>
-              <span className="font-extrabold text-blue-800">
+            <div className="flex items-center justify-between rounded-xl bg-blue-50/50 dark:bg-blue-950/40 p-3 text-xs">
+              <span className="font-semibold text-blue-900 dark:text-blue-300">Liquid Cash & Reserves</span>
+              <span className="font-extrabold text-blue-800 dark:text-blue-200">
                 {formatCurrency(balanceSheet.liquid_reserves)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs">
-              <span className="text-slate-600">Equity Investments (Stocks / Funds)</span>
-              <span className="font-bold text-slate-800">
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-900/50 p-3 text-xs">
+              <span className="text-slate-600 dark:text-slate-400">Equity Investments (Stocks / Funds)</span>
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                 {formatCurrency(balanceSheet.equity_investments)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3 text-xs">
-              <span className="text-slate-600">Fixed Income & Gold Assets</span>
-              <span className="font-bold text-slate-800">
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 dark:bg-slate-900/50 p-3 text-xs">
+              <span className="text-slate-600 dark:text-slate-400">Fixed Income & Gold Assets</span>
+              <span className="font-bold text-slate-800 dark:text-slate-200">
                 {formatCurrency(balanceSheet.debt_and_gold)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between rounded-xl bg-rose-50/50 p-3 text-xs">
-              <span className="font-semibold text-rose-900">Reported Outstanding Debt</span>
-              <span className="font-extrabold text-rose-700">
+            <div className="flex items-center justify-between rounded-xl bg-rose-50/50 dark:bg-rose-950/40 p-3 text-xs">
+              <span className="font-semibold text-rose-900 dark:text-rose-300">Reported Outstanding Debt</span>
+              <span className="font-extrabold text-rose-700 dark:text-rose-400">
                 {formatCurrency(balanceSheet.total_liabilities)}
               </span>
             </div>
 
-            <div className="flex items-center justify-between border-t border-slate-200 pt-3 text-xs">
-              <span className="font-bold text-slate-900">Total Capital Solvency</span>
-              <span className="font-extrabold text-emerald-600">
+            <div className="flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-3 text-xs">
+              <span className="font-bold text-slate-900 dark:text-white">Total Capital Solvency</span>
+              <span className="font-extrabold text-emerald-600 dark:text-emerald-400">
                 {formatCurrency(balanceSheet.solvency_capital)}
               </span>
             </div>
@@ -362,19 +362,19 @@ export default function Reports() {
 
       {/* Budget Adherence Ledger */}
       {budgetAdherence.tracked_categories?.length > 0 && (
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
-              <h3 className="text-base font-bold text-[#07111f]">Budget Adherence & Spending Audit</h3>
-              <p className="text-xs text-slate-500">Comparing active envelopes against actual transaction outflows.</p>
+              <h3 className="text-base font-bold text-[#07111f] dark:text-white">Budget Adherence & Spending Audit</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Comparing active envelopes against actual transaction outflows.</p>
             </div>
-            <span className="text-xs font-semibold text-slate-500">
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
               {budgetAdherence.over_budget_count > 0 ? (
-                <span className="text-rose-600 font-bold">
+                <span className="text-rose-600 dark:text-rose-400 font-bold">
                   {budgetAdherence.over_budget_count} Categories Over Limit
                 </span>
               ) : (
-                <span className="text-emerald-600 font-bold">All Budgets Within Limits</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold">All Budgets Within Limits</span>
               )}
             </span>
           </div>
@@ -382,7 +382,7 @@ export default function Reports() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-100 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   <th className="py-2.5">Category</th>
                   <th className="py-2.5">Budget Limit</th>
                   <th className="py-2.5">Actual Spent</th>
@@ -390,17 +390,17 @@ export default function Reports() {
                   <th className="py-2.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
                 {budgetAdherence.tracked_categories.map((b, idx) => {
                   const pct = b.budget > 0 ? Math.min(150, Math.round((b.spent / b.budget) * 100)) : 0;
                   return (
-                    <tr key={idx} className="hover:bg-slate-50/50">
-                      <td className="py-3 font-semibold text-[#07111f]">{b.category}</td>
+                    <tr key={idx} className="hover:bg-slate-50/50 dark:hover:bg-slate-900/40">
+                      <td className="py-3 font-semibold text-[#07111f] dark:text-white">{b.category}</td>
                       <td className="py-3">{formatCurrency(b.budget)}</td>
                       <td className="py-3 font-medium">{formatCurrency(b.spent)}</td>
                       <td className="py-3">
                         <div className="flex items-center gap-2">
-                          <div className="h-1.5 w-20 rounded-full bg-slate-200">
+                          <div className="h-1.5 w-20 rounded-full bg-slate-200 dark:bg-slate-800">
                             <div
                               className={`h-full rounded-full ${
                                 pct > 100 ? "bg-rose-500" : pct > 80 ? "bg-amber-500" : "bg-emerald-500"
@@ -413,11 +413,11 @@ export default function Reports() {
                       </td>
                       <td className="py-3">
                         {b.over_budget ? (
-                          <span className="rounded-md bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">
+                          <span className="rounded-md bg-rose-100 dark:bg-rose-950/60 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-300">
                             Over Budget
                           </span>
                         ) : (
-                          <span className="rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                          <span className="rounded-md bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
                             Within Budget
                           </span>
                         )}
@@ -433,16 +433,16 @@ export default function Reports() {
 
       {/* Strategic AI Action Plan */}
       {actionMatrix.length > 0 && (
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-[#0c1626]">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
-              <h3 className="text-base font-bold text-[#07111f] flex items-center gap-2">
-                <Sparkles size={18} className="text-amber-500" />
+              <h3 className="text-base font-bold text-[#07111f] dark:text-white flex items-center gap-2">
+                <Sparkles size={18} className="text-amber-500 dark:text-amber-400" />
                 Prescriptive Strategic Action Plan
               </h3>
-              <p className="text-xs text-slate-500">Autonomous priority roadmap to elevate your audit score.</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Autonomous priority roadmap to elevate your audit score.</p>
             </div>
-            <span className="rounded-xl bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 border border-amber-200">
+            <span className="rounded-xl bg-amber-50 dark:bg-amber-950/60 px-3 py-1 text-xs font-bold text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
               {actionMatrix.length} Action Items
             </span>
           </div>
@@ -453,28 +453,28 @@ export default function Reports() {
                 key={idx}
                 className={`flex items-start gap-4 rounded-2xl border p-4 text-xs ${
                   item.urgency === "High"
-                    ? "border-rose-200 bg-rose-50/40"
+                    ? "border-rose-200 bg-rose-50/40 dark:border-rose-900/50 dark:bg-rose-950/20"
                     : item.urgency === "Medium"
-                    ? "border-amber-200 bg-amber-50/40"
-                    : "border-blue-200 bg-blue-50/40"
+                    ? "border-amber-200 bg-amber-50/40 dark:border-amber-900/50 dark:bg-amber-950/20"
+                    : "border-blue-200 bg-blue-50/40 dark:border-blue-900/50 dark:bg-blue-950/20"
                 }`}
               >
                 <span
                   className={`rounded-lg px-2.5 py-1 text-[10px] font-extrabold uppercase shrink-0 ${
                     item.urgency === "High"
-                      ? "bg-rose-100 text-rose-700"
+                      ? "bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300"
                       : item.urgency === "Medium"
-                      ? "bg-amber-100 text-amber-700"
-                      : "bg-blue-100 text-blue-700"
+                      ? "bg-amber-100 text-amber-700 dark:bg-amber-950/80 dark:text-amber-300"
+                      : "bg-blue-100 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300"
                   }`}
                 >
                   {item.urgency} Urgency
                 </span>
                 <div className="flex-1">
-                  <div className="text-xs font-bold text-slate-900">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">
                     {item.timeframe} — {item.category}
                   </div>
-                  <div className="mt-1 text-slate-700 leading-relaxed">
+                  <div className="mt-1 text-slate-700 dark:text-slate-300 leading-relaxed">
                     <FormattedAIMessage content={item.action} />
                   </div>
                 </div>
@@ -483,7 +483,6 @@ export default function Reports() {
           </div>
         </div>
       )}
-
       {/* Diagnostic Modal */}
       <FinancialHealthReportModal
         isOpen={isModalOpen}

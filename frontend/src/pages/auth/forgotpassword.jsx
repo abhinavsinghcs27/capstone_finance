@@ -49,14 +49,14 @@ function ForgotPassword() {
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45 }}
-        className="rounded-3xl border border-slate-200 bg-white p-8 shadow-[0_20px_60px_rgba(7,17,31,0.08)] sm:p-10"
+        className="rounded-3xl border border-slate-200 bg-white p-8 shadow-[0_20px_60px_rgba(7,17,31,0.08)] sm:p-10 dark:border-slate-800 dark:bg-[#0c1626]"
       >
         {!submitted ? (
           <>
             {/* Back */}
             <Link
               to="/auth/login"
-              className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-[#07111f]"
+              className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition hover:text-[#07111f] dark:text-slate-400 dark:hover:text-white"
             >
               <ArrowLeft size={16} />
               Back to sign in
@@ -64,19 +64,19 @@ function ForgotPassword() {
 
             {/* Header */}
             <div className="mb-8">
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
                 <Mail size={22} />
               </div>
 
-              <p className="mb-3 text-sm font-medium text-emerald-600">
+              <p className="mb-3 text-sm font-medium text-emerald-600 dark:text-emerald-400">
                 Password recovery
               </p>
 
-              <h1 className="text-3xl font-semibold tracking-tight text-[#07111f]">
+              <h1 className="text-3xl font-semibold tracking-tight text-[#07111f] dark:text-white">
                 Forgot your password?
               </h1>
 
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
                 Enter your email address and we'll send you instructions to
                 reset your password.
               </p>
@@ -86,7 +86,7 @@ function ForgotPassword() {
             <form onSubmit={handleSubmit}>
               {/* Error */}
               {error && (
-                <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+                <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-300">
                   {error}
                 </div>
               )}
@@ -95,7 +95,7 @@ function ForgotPassword() {
               <div>
                 <label
                   htmlFor="forgot-email"
-                  className="mb-2 block text-sm font-medium text-slate-700"
+                  className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
                   Email address
                 </label>
@@ -116,7 +116,7 @@ function ForgotPassword() {
                     }}
                     placeholder="you@example.com"
                     autoComplete="email"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 dark:border-slate-800 dark:bg-slate-900/60 dark:text-white dark:placeholder:text-slate-500"
                   />
                 </div>
               </div>
@@ -124,7 +124,7 @@ function ForgotPassword() {
               {/* Submit */}
               <button
                 type="submit"
-                className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#07111f] px-4 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#0c1b2d] hover:shadow-lg"
+                className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#07111f] px-4 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#0c1b2d] hover:shadow-lg dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
                 Send reset instructions
 

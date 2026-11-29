@@ -68,7 +68,7 @@ function AuthLayout({ children }) {
       </section>
 
       {/* RIGHT SIDE */}
-      <section className="flex min-h-screen items-center justify-center bg-[#f7f9fc] px-6 py-12 text-[#07111f]">
+      <section className="flex min-h-screen items-center justify-center bg-[#f7f9fc] dark:bg-[#07111f] px-6 py-12 text-[#07111f] dark:text-slate-100">
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
