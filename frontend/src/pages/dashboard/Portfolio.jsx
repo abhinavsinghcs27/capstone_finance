@@ -161,7 +161,7 @@ function Portfolio() {
     fetchMarketData(newRisk);
   };
 
-  const handleAskCopilot = (stock) => {
+  const handleAskArtha = (stock) => {
     setChatPrompt(
       `Give me a detailed technical & fundamental analysis for ${stock.company_name || stock.name} (${stock.symbol}). What are the key support levels, risks, and upside catalysts?`
     );
@@ -534,11 +534,11 @@ function Portfolio() {
 
                       <button
                         type="button"
-                        onClick={() => handleAskCopilot(rec)}
+                        onClick={() => handleAskArtha(rec)}
                         className="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white py-2 text-xs font-semibold text-slate-700 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700"
                       >
                         <Bot size={14} className="text-emerald-600" />
-                        Analyze with AI Copilot
+                        Analyze with Artha
                       </button>
                     </div>
                   );
@@ -642,7 +642,7 @@ function Portfolio() {
                         <td className="px-6 py-4 text-right">
                           <button
                             type="button"
-                            onClick={() => handleAskCopilot(stock)}
+                            onClick={() => handleAskArtha(stock)}
                             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
                           >
                             <Bot size={13} className="text-emerald-600" />

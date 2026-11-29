@@ -163,7 +163,7 @@ class ReportService:
                 "generated_at": report_timestamp,
                 "report_id": f"REP-{datetime.now().strftime('%Y%m%d')}-{abs(hash(clean_email)) % 10000:04d}",
                 "user_name": user_data.get("name") or "Valued Investor",
-                "email": clean_email or user_data.get("email") or "demo@financeai.com",
+                "email": clean_email or user_data.get("email") or "",
                 "risk_tolerance": user_data.get("risk_tolerance") or "Moderate",
                 "age": user_data.get("age") or "N/A"
             },

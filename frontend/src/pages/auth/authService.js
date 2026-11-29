@@ -15,7 +15,7 @@ export const forgotPassword = async (email) => {
   return res.data;
 };
 
-export const googleLogin = async (token) => {
-  const res = await api.post("/auth/google", { token });
+export const googleLogin = async (token, action = "signin") => {
+  const res = await api.post("/auth/google", { token, action });
   return res.data;
 };

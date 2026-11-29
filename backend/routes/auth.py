@@ -35,9 +35,11 @@ def forgot_password():
 def auth_google():
     data = request.get_json() or {}
     client_id = current_app.config.get("GOOGLE_CLIENT_ID")
+    action = data.get("action", "signin")
     result = AuthService.verify_google_token(
         token=data.get("token"),
-        client_id=client_id
+        client_id=client_id,
+        action=action
     )
     status_code = result.pop("status", 200)
     return jsonify(result), status_code

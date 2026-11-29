@@ -60,7 +60,7 @@ export default function AICopilot() {
     {
       role: "assistant",
       content:
-        "Greetings! I am your **Autonomous Financial Copilot**, powered by real-time financial intelligence. I have live access to your cash flows, emergency reserves, budget envelopes, and debt obligations.\n\nAsk me anything about affordability, compound investment growth, or expense reduction strategies.",
+        "Greetings! I am **Artha**, your intelligent financial advisor. I have live access to your cash flows, emergency reserves, budget envelopes, and debt obligations.\n\nAsk me anything about affordability, compound investment growth, or expense reduction strategies.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -175,10 +175,10 @@ export default function AICopilot() {
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">
             <BrainCircuit size={16} />
-            <span>Autonomous Financial Copilot</span>
+            <span>Artha Intelligence</span>
           </div>
           <h1 className="mt-1 text-2xl font-black tracking-tight text-white md:text-3xl">
-            AI Advisory & Wealth Copilot
+            Artha - AI Financial Advisor
           </h1>
           <p className="mt-1 text-xs text-slate-300">
             Context-aware conversational planning powered by your real-time financial ledger and macro models.
@@ -206,7 +206,7 @@ export default function AICopilot() {
                 <Sparkles size={20} />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[#07111f]">Financial Strategy Assistant</h3>
+                <h3 className="text-sm font-bold text-[#07111f]">Artha Advisor</h3>
                 <p className="text-[11px] font-medium text-emerald-600 flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
                   Live Context Attached (INR Models)

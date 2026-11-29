@@ -9,7 +9,6 @@ import {
 } from "react-router-dom";
 
 import {
-  Search,
   Sun,
   Moon,
   Bell,
@@ -176,24 +175,12 @@ function Topbar() {
           : "border-slate-200 bg-white"
       }`}
     >
-      {/* Search */}
-      <div className="hidden w-full max-w-sm md:block">
-        <div className="relative">
-          <Search
-            size={17}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
-          />
-
-          <input
-            type="search"
-            placeholder="Search your finances..."
-            className={`w-full rounded-xl py-2.5 pl-10 pr-4 text-sm outline-none transition ${
-              darkMode
-                ? "bg-slate-800 text-slate-200 placeholder:text-slate-500 focus:bg-slate-800"
-                : "bg-slate-50 text-slate-700 placeholder:text-slate-400 focus:bg-white"
-            }`}
-          />
-        </div>
+      {/* Brand / Status Indicator */}
+      <div className="flex items-center gap-2">
+        <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+        <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+          Financial Intelligence System Active
+        </span>
       </div>
 
       {/* Right Actions */}

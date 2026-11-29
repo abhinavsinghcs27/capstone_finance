@@ -55,7 +55,19 @@ class BudgetService:
     @classmethod
     def get_budgets(cls, email: str) -> Dict[str, Any]:
         """Calculates actual spending per category from transactions and merges with budget limits."""
-        clean_email = (email or "demo@financeai.com").strip().lower()
+        clean_email = (email or "").strip().lower()
+        if not clean_email:
+            return {
+                "success": True,
+                "budgets": [],
+                "summary": {
+                    "total_budget": 0.0,
+                    "total_spent": 0.0,
+                    "total_remaining": 0.0,
+                    "over_budget_count": 0
+                }
+            }
+
         all_budgets_data = cls._read_data()
         user_limits = all_budgets_data.get(clean_email)
 
@@ -117,7 +129,9 @@ class BudgetService:
     @classmethod
     def save_budget(cls, email: str, category: str, limit: float) -> Dict[str, Any]:
         """Saves or updates a budget limit for a specific category."""
-        clean_email = (email or "demo@financeai.com").strip().lower()
+        clean_email = (email or "").strip().lower()
+        if not clean_email:
+            return {"success": False, "message": "Email is required"}
         category = str(category).strip()
 
         if not category:

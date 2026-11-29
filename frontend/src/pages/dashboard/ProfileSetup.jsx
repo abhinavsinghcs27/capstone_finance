@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import api from "../../services/api";
 import {
   ArrowLeft,
@@ -12,10 +12,13 @@ import {
   TrendingUp,
   Edit3,
   User,
+  Sparkles,
 } from "lucide-react";
 
 function ProfileSetup() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const isOnboarding = searchParams.get("onboarding") === "true";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -140,6 +143,9 @@ function ProfileSetup() {
       alert("Profile saved successfully!");
       setIsExisting(true);
       setIsEditing(false);
+      if (isOnboarding) {
+        navigate("/dashboard");
+      }
     } catch (error) {
       console.error("Profile save error:", error);
       const message =
@@ -429,6 +435,20 @@ function ProfileSetup() {
             </button>
           )}
         </div>
+
+        {isOnboarding && (
+          <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 text-emerald-900 shadow-sm dark:border-emerald-800/40 dark:bg-emerald-950/30 dark:text-emerald-200">
+            <div className="flex items-start gap-3">
+              <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <div>
+                <h3 className="text-sm font-bold">Welcome to FinArtha! Let's set up your profile</h3>
+                <p className="mt-1 text-xs leading-relaxed text-emerald-800/90 dark:text-emerald-300">
+                  Please complete your details below so Artha and our analytics engine can personalize your financial metrics, goals, and risk scoring.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
 
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-600">
           Financial profile

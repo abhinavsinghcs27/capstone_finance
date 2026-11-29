@@ -274,8 +274,8 @@ function Dashboard() {
             Live Financial Intelligence
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#07111f] sm:text-4xl">
-            Welcome back{user?.name ? `, ${user.name}` : ""}
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#07111f] dark:text-white sm:text-4xl">
+            Welcome{user?.name ? `, ${user.name}` : ""}
           </h1>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
@@ -308,7 +308,7 @@ function Dashboard() {
             className="inline-flex items-center gap-2 rounded-xl bg-[#07111f] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800"
           >
             <Bot size={16} />
-            AI Advisor Copilot
+            Ask Artha
           </button>
         </div>
       </section>
@@ -716,13 +716,13 @@ function Dashboard() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#07111f] py-3 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800"
                 >
                   <Bot size={15} />
-                  Discuss Strategy with Copilot
+                  Discuss Strategy with Artha
                 </button>
               </div>
             ) : (
               <div className="py-8 text-center text-xs text-slate-400">
                 <Sparkles size={20} className="mx-auto text-emerald-500 mb-2" />
-                Your AI Advisor is ready to generate insights.
+                Artha is ready to generate insights.
               </div>
             )}
           </div>
@@ -841,7 +841,7 @@ function Dashboard() {
           <BrainCircuit size={13} />
           <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-emerald-300 animate-ping" />
         </div>
-        <span>FinArtha Copilot</span>
+        <span>Ask Artha</span>
       </button>
 
       <AIChatModal isOpen={isChatOpen} onClose={() => setIsChatOpen(false)} initialPrompt={chatPrompt} />

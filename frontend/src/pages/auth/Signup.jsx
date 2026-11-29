@@ -19,7 +19,8 @@ function Signup() {
 
   const saveUser = (user) => {
     localStorage.setItem("user", JSON.stringify(user));
-    navigate("/dashboard");
+    // Redirect newly registered user to complete their financial profile first
+    navigate("/profile-setup?onboarding=true");
   };
 
   const handleSignup = async (e) => {
@@ -57,7 +58,7 @@ function Signup() {
 
   const handleGoogle = async (response) => {
     try {
-      const data = await googleLogin(response.credential);
+      const data = await googleLogin(response.credential, "signup");
 
       if (!data.success) {
         setError(data.message || "Google signup failed.");

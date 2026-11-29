@@ -93,7 +93,9 @@ class GoalsService:
 
     @classmethod
     def get_goals(cls, email: str) -> List[Dict[str, Any]]:
-        clean_email = (email or "demo@financeai.com").strip().lower()
+        clean_email = (email or "").strip().lower()
+        if not clean_email:
+            return []
 
         # 1. First look in Relational Database (SQLAlchemy / PostgreSQL)
         try:
@@ -107,13 +109,12 @@ class GoalsService:
         data = cls._read_data()
         if clean_email in data:
             return data[clean_email]
-        # Return demo goals if new user has no custom goals yet
-        return data.get("demo@financeai.com", [])
+        return []
 
     @classmethod
     def save_goal(cls, email: str, goal: Dict[str, Any]) -> Dict[str, Any]:
+        clean_email = (email or "").strip().lower()
         data = cls._read_data()
-        clean_email = (email or "demo@financeai.com").strip().lower()
         user_goals = data.get(clean_email, [])
 
         goal_id = goal.get("id")
@@ -185,22 +186,12 @@ class GoalsService:
                 pass
 
         data = cls._read_data()
-        clean_email = (email or "demo@financeai.com").strip().lower()
+        clean_email = (email or "").strip().lower()
         user_goals = data.get(clean_email, [])
         initial_len = len(user_goals)
         user_goals = [g for g in user_goals if g.get("id") != goal_id]
         if len(user_goals) < initial_len:
             data[clean_email] = user_goals
-            cls._write_data(data)
-            return True
-        return False
-        clean_email = (email or "demo@financeai.com").strip().lower()
-        if clean_email not in data:
-            return False
-
-        orig_len = len(data[clean_email])
-        data[clean_email] = [g for g in data[clean_email] if g.get("id") != goal_id]
-        if len(data[clean_email]) < orig_len:
             cls._write_data(data)
             return True
         return False

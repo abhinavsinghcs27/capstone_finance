@@ -44,17 +44,17 @@ function Login() {
 
   const handleGoogle = async (response) => {
     try {
-      const data = await googleLogin(response.credential);
+      const data = await googleLogin(response.credential, "signin");
 
       if (!data.success) {
-        setError(data.message || "Google login failed.");
+        setError(data.message || "Account does not exist. Please sign up first.");
         return;
       }
 
       saveUser(data.user);
     } catch (err) {
       console.error("Google login error:", err);
-      setError(err.response?.data?.message || err.message || "Google login failed. Please try again.");
+      setError(err.response?.data?.message || err.message || "Account does not exist. Please sign up first.");
     }
   };
 

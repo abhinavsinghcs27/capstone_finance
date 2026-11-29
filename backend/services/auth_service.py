@@ -141,7 +141,7 @@ class AuthService:
             return {"success": False, "message": "Name, email, and password are required", "status": 400}
 
         if AuthService.find_user_by_email(email):
-            return {"success": False, "message": "User with this email already exists", "status": 400}
+            return {"success": False, "message": "An account with this email already exists. Please sign in instead.", "status": 400}
 
         AuthService.save_user(
             name=name,
@@ -154,6 +154,7 @@ class AuthService:
             "success": True,
             "message": "User registered successfully",
             "user": {"name": name, "email": email},
+            "is_new_user": True,
             "status": 201
         }
 
@@ -167,7 +168,7 @@ class AuthService:
 
         user = AuthService.find_user_by_email(email)
         if not user:
-            return {"success": False, "message": "Invalid email or password", "status": 401}
+            return {"success": False, "message": "Account does not exist. Please sign up first.", "status": 404}
 
         if user.get("auth_type") == "google" and not user.get("password_hash"):
             return {
@@ -183,6 +184,7 @@ class AuthService:
             "success": True,
             "message": "Login successful",
             "user": {"name": user.get("name"), "email": user.get("email")},
+            "is_new_user": False,
             "status": 200
         }
 
@@ -203,7 +205,7 @@ class AuthService:
         }
 
     @staticmethod
-    def verify_google_token(token, client_id):
+    def verify_google_token(token, client_id, action="signin"):
         if not token:
             return {"success": False, "message": "No token provided", "status": 400}
 
@@ -219,24 +221,53 @@ class AuthService:
             name = user_info.get("name", "").strip()
             picture = user_info.get("picture")
 
-            if email and not AuthService.find_user_by_email(email):
+            action_type = (action or "signin").strip().lower()
+            existing_user = AuthService.find_user_by_email(email)
+
+            if action_type == "signin":
+                if not existing_user:
+                    return {
+                        "success": False,
+                        "message": "Account does not exist. Please sign up first.",
+                        "status": 404
+                    }
+                return {
+                    "success": True,
+                    "message": "Google authentication successful",
+                    "user": {
+                        "google_id": google_id,
+                        "email": email,
+                        "name": existing_user.get("name") or name,
+                        "picture": picture
+                    },
+                    "is_new_user": False,
+                    "status": 200
+                }
+            else:
+                # Signup mode
+                if existing_user:
+                    return {
+                        "success": False,
+                        "message": "An account with this email already exists. Please sign in instead.",
+                        "status": 400
+                    }
                 AuthService.save_user(
                     name=name or "",
                     email=email,
                     password_hash="",
                     auth_type="google"
                 )
-
-            return {
-                "success": True,
-                "message": "Google authentication successful",
-                "user": {
-                    "google_id": google_id,
-                    "email": email,
-                    "name": name,
-                    "picture": picture
-                },
-                "status": 200
-            }
+                return {
+                    "success": True,
+                    "message": "Account created successfully with Google",
+                    "user": {
+                        "google_id": google_id,
+                        "email": email,
+                        "name": name,
+                        "picture": picture
+                    },
+                    "is_new_user": True,
+                    "status": 201
+                }
         except ValueError:
             return {"success": False, "message": "Invalid Google token", "status": 401}

@@ -7,7 +7,7 @@ import { SidebarProvider } from "../context/SidebarContext";
 function DashboardLayout({ children }) {
   return (
     <SidebarProvider>
-      <div className="flex h-screen w-full overflow-hidden bg-slate-50">
+      <div className="flex h-screen w-full overflow-hidden bg-slate-50 dark:bg-[#07111f] text-slate-900 dark:text-slate-100">
         <Sidebar />
 
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">

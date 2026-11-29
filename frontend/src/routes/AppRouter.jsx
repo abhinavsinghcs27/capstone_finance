@@ -50,7 +50,8 @@ function AppRouter() {
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/security-aml" element={<RiskIntelligence />} />
         <Route path="/reports" element={<Reports />} />
-        <Route path="/ai-copilot" element={<AICopilot />} />
+        <Route path="/artha" element={<AICopilot />} />
+        <Route path="/ai-copilot" element={<Navigate to="/artha" replace />} />
         <Route path="/tax-simulator" element={<TaxSimulator />} />
       </Route>
 
@@ -61,7 +62,8 @@ function AppRouter() {
       <Route path="/dashboard/reports" element={<Navigate to="/reports" replace />} />
       <Route path="/dashboard/budget" element={<Navigate to="/budget" replace />} />
       <Route path="/dashboard/security-aml" element={<Navigate to="/security-aml" replace />} />
-      <Route path="/dashboard/ai-copilot" element={<Navigate to="/ai-copilot" replace />} />
+      <Route path="/dashboard/artha" element={<Navigate to="/artha" replace />} />
+      <Route path="/dashboard/ai-copilot" element={<Navigate to="/artha" replace />} />
       <Route path="/dashboard/tax-simulator" element={<Navigate to="/tax-simulator" replace />} />
 
       {/* Fallback Defaults */}

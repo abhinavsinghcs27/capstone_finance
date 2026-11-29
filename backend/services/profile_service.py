@@ -79,22 +79,25 @@ def init_profile_csv():
 class ProfileService:
     @staticmethod
     def get_profile(email=None):
+        if not email or not str(email).strip():
+            return {"success": True, "user": None, "evaluation": None}
+
+        email_clean = str(email).strip().lower()
+
         # 1. First look in Relational Database (SQLAlchemy / PostgreSQL)
-        if email:
-            email_clean = email.strip().lower()
-            try:
-                from models.financial_profile import FinancialProfile
-                db_prof = FinancialProfile.query.filter_by(email=email_clean).first()
-                if db_prof:
-                    prof_dict = db_prof.to_dict()
-                    evaluation = FinancialEngine(prof_dict).run_full_evaluation()
-                    return {
-                        "success": True,
-                        "user": prof_dict,
-                        "evaluation": evaluation
-                    }
-            except Exception:
-                pass
+        try:
+            from models.financial_profile import FinancialProfile
+            db_prof = FinancialProfile.query.filter_by(email=email_clean).first()
+            if db_prof:
+                prof_dict = db_prof.to_dict()
+                evaluation = FinancialEngine(prof_dict).run_full_evaluation()
+                return {
+                    "success": True,
+                    "user": prof_dict,
+                    "evaluation": evaluation
+                }
+        except Exception:
+            pass
 
         # 2. Fallback to CSV
         init_profile_csv()
@@ -108,14 +111,10 @@ class ProfileService:
             return {"success": True, "user": None, "evaluation": None}
 
         matched_user = None
-        if email:
-            email_clean = email.strip().lower()
-            for user in reversed(users):
-                if user.get("email", "").lower() == email_clean:
-                    matched_user = {k: v for k, v in user.items() if k is not None}
-                    break
-        else:
-            matched_user = {key: value for key, value in users[-1].items() if key is not None}
+        for user in reversed(users):
+            if user.get("email", "").lower() == email_clean:
+                matched_user = {k: v for k, v in user.items() if k is not None}
+                break
 
         if matched_user:
             evaluation = FinancialEngine(matched_user).run_full_evaluation()
