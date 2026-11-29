@@ -835,7 +835,7 @@ function Dashboard() {
       <button
         type="button"
         onClick={() => setIsChatOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-full bg-[#07111f] px-5 py-3.5 text-xs font-bold text-white shadow-2xl shadow-slate-950/30 transition-all hover:scale-105 hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-emerald-400/30"
+        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 rounded-full bg-[#07111f] dark:bg-slate-900 border border-slate-800 dark:border-emerald-500/40 px-5 py-3.5 text-xs font-bold text-white shadow-2xl shadow-slate-950/40 transition-all hover:scale-105 hover:bg-slate-800 dark:hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-emerald-400/30"
       >
         <div className="relative flex h-5 w-5 items-center justify-center rounded-full bg-emerald-400 text-[#07111f]">
           <BrainCircuit size={13} />

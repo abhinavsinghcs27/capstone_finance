@@ -46,17 +46,63 @@ html.dark .bg-white {
   background-color: #0b1727 !important;
 }
 
-html.dark .bg-slate-50 {
-  background-color: #07111f !important;
+html.dark [class*="bg-slate-50"] {
+  background-color: #0f1d30 !important;
 }
 
-html.dark .bg-slate-100 {
+html.dark [class*="bg-slate-100"] {
   background-color: #162438 !important;
 }
 
-html.dark .border-slate-200,
-html.dark .border-slate-100 {
+html.dark [class*="border-slate-200"],
+html.dark [class*="border-slate-100"] {
   border-color: #1e293b !important;
+}
+
+html.dark [class*="bg-emerald-50"] {
+  background-color: rgba(6, 78, 59, 0.35) !important;
+}
+
+html.dark [class*="border-emerald-100"],
+html.dark [class*="border-emerald-200"] {
+  border-color: rgba(5, 150, 105, 0.4) !important;
+}
+
+html.dark [class*="text-emerald-950"],
+html.dark [class*="text-emerald-900"],
+html.dark [class*="text-emerald-800"],
+html.dark [class*="text-emerald-700"] {
+  color: #6ee7b7 !important;
+}
+
+html.dark [class*="bg-amber-50"],
+html.dark [class*="bg-amber-100"] {
+  background-color: rgba(120, 53, 15, 0.35) !important;
+}
+
+html.dark [class*="border-amber-100"],
+html.dark [class*="border-amber-200"] {
+  border-color: rgba(217, 119, 6, 0.4) !important;
+}
+
+html.dark [class*="text-amber-800"],
+html.dark [class*="text-amber-900"] {
+  color: #fcd34d !important;
+}
+
+html.dark [class*="bg-blue-50"],
+html.dark [class*="bg-blue-100"] {
+  background-color: rgba(30, 58, 138, 0.35) !important;
+}
+
+html.dark [class*="bg-indigo-50"],
+html.dark [class*="bg-indigo-100"] {
+  background-color: rgba(49, 46, 129, 0.35) !important;
+}
+
+html.dark [class*="bg-rose-50"],
+html.dark [class*="bg-rose-100"] {
+  background-color: rgba(136, 19, 55, 0.35) !important;
 }
 
 html.dark .text-\[\#07111f\] {
