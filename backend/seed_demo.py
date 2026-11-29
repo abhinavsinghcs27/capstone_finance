@@ -9,9 +9,11 @@ if backend_dir not in sys.path:
 from services.auth_service import AuthService
 from services.profile_service import ProfileService
 from services.transaction_service import TransactionService
+from services.goals_service import GoalsService
+from services.budget_service import BudgetService
 
-DEMO_EMAIL = "demo@financeai.com"
-DEMO_PASSWORD = "password123"
+DEMO_EMAIL = "demo@finartha.com"
+DEMO_PASSWORD = "Password123!"
 DEMO_NAME = "Aditya Sharma"
 
 
@@ -168,6 +170,67 @@ def seed_demo_user():
 
     txn_res = TransactionService.save_bulk_transactions(DEMO_EMAIL, demo_transactions)
     print("Transactions seeded:", txn_res.get("message"))
+
+    # 4. Seed Demo Financial Goals
+    demo_goals = [
+        {
+            "id": "goal-emergency-fund",
+            "title": "6-Month Emergency Reserve",
+            "category": "Safety",
+            "target_amount": 350000.0,
+            "current_amount": 185000.0,
+            "target_year": 2027,
+            "target_month": "December",
+            "priority": "Urgent",
+            "monthly_sip": 15000.0,
+            "expected_return": 7.5,
+            "notes": "High liquidity liquid mutual fund / sweep-in FD"
+        },
+        {
+            "id": "goal-real-estate",
+            "title": "Apartment Downpayment",
+            "category": "Real Estate",
+            "target_amount": 2500000.0,
+            "current_amount": 570000.0,
+            "target_year": 2029,
+            "target_month": "March",
+            "priority": "High",
+            "monthly_sip": 35000.0,
+            "expected_return": 12.0,
+            "notes": "Aggressive equity hybrid allocation"
+        },
+        {
+            "id": "goal-wealth-creation",
+            "title": "Retirement FIRE Corpus",
+            "category": "Retirement",
+            "target_amount": 50000000.0,
+            "current_amount": 1200000.0,
+            "target_year": 2045,
+            "target_month": "January",
+            "priority": "High",
+            "monthly_sip": 45000.0,
+            "expected_return": 13.5,
+            "notes": "Index 50 + Midcap 150 diversified compounding"
+        }
+    ]
+    for g in demo_goals:
+        GoalsService.save_goal(DEMO_EMAIL, g)
+    print("Goals seeded for demo user.")
+
+    # 5. Seed Category Budgets
+    demo_budgets = {
+        "Food": 15000.0,
+        "Housing": 28000.0,
+        "Shopping": 10000.0,
+        "Utilities": 8000.0,
+        "Transport": 6000.0,
+        "Dining": 5000.0,
+        "Entertainment": 4000.0,
+        "Other": 5000.0
+    }
+    for cat, lim in demo_budgets.items():
+        BudgetService.save_budget(DEMO_EMAIL, cat, lim)
+    print("Budgets seeded for demo user.")
 
     print("\n[SUCCESS] Demo user successfully populated!")
     print(f"Email: {DEMO_EMAIL}")
