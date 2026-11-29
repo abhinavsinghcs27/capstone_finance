@@ -42,6 +42,11 @@ html.dark body {
 }
 
 /* Dark Mode Global Rules */
+html.dark [class*="bg-[#f6f8fb]"],
+html.dark [class*="bg-[#f8f9fa]"] {
+  background-color: transparent !important;
+}
+
 html.dark .bg-white {
   background-color: #0b1727 !important;
 }

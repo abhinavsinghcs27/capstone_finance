@@ -483,44 +483,43 @@ function Transactions() {
   const deleteTransaction = transactions.find((item) => item.id === deleteId);
 
   return (
-    <div className="min-h-full bg-[#f6f8fb] px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-[1500px]">
-        {/* Toast Alert */}
-        {toastMsg && (
-          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 shadow-lg shadow-emerald-900/10">
-            <CheckCircle2 size={20} className="text-emerald-600 shrink-0" />
-            <span className="text-sm font-semibold text-emerald-900">{toastMsg.message}</span>
-          </div>
-        )}
+    <div className="space-y-6 pb-12">
+      {/* Toast Alert */}
+      {toastMsg && (
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3.5 shadow-lg shadow-emerald-900/10 dark:border-emerald-800/50 dark:bg-emerald-950/80">
+          <CheckCircle2 size={20} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <span className="text-sm font-semibold text-emerald-900 dark:text-emerald-200">{toastMsg.message}</span>
+        </div>
+      )}
 
-        {/* -------------------------------------------------- */}
-        {/* Page Header */}
-        {/* -------------------------------------------------- */}
-        <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
-              <Sparkles size={13} />
-              Financial Activity & Ledger
-            </div>
-
-            <h1 className="text-3xl font-semibold tracking-tight text-[#07111f]">
-              Transactions
-            </h1>
-
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
-              Live interactive ledger of your income, expenses, and investments synced from statements and manual entries.
-            </p>
+      {/* -------------------------------------------------- */}
+      {/* Page Header */}
+      {/* -------------------------------------------------- */}
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+            <Sparkles size={13} />
+            Financial Activity & Ledger
           </div>
 
-          <div className="flex flex-col gap-2 sm:flex-row relative">
-            {/* Export Dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setIsExportMenuOpen((prev) => !prev)}
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
-                title="Export transactions as CSV"
-              >
+          <h1 className="text-3xl font-semibold tracking-tight text-[#07111f] dark:text-white">
+            Transactions
+          </h1>
+
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">
+            Live interactive ledger of your income, expenses, and investments synced from statements and manual entries.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2 sm:flex-row relative">
+          {/* Export Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setIsExportMenuOpen((prev) => !prev)}
+              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-emerald-400"
+              title="Export transactions as CSV"
+            >
                 <Download size={18} />
                 Export Ledger
                 <ChevronDown size={14} className="text-slate-400" />
@@ -551,7 +550,7 @@ function Transactions() {
             <button
               type="button"
               onClick={openImportModal}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-medium text-slate-700 shadow-sm transition hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 dark:border-slate-800 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-emerald-400"
             >
               <FileUp size={18} />
               Import statement
@@ -787,7 +786,7 @@ function Transactions() {
                         </td>
 
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                          <span className="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                             {transaction.category || "Other"}
                           </span>
                         </td>
@@ -796,8 +795,8 @@ function Transactions() {
                           <span
                             className={`inline-flex items-center rounded-lg px-2.5 py-0.5 text-[11px] font-semibold ${
                               transaction.source === "manual"
-                                ? "bg-purple-50 text-purple-700 border border-purple-200"
-                                : "bg-blue-50 text-blue-700 border border-blue-200"
+                                ? "bg-purple-50 text-purple-700 border border-purple-200 dark:bg-purple-950/60 dark:border-purple-800/60 dark:text-purple-300"
+                                : "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/60 dark:border-blue-800/60 dark:text-blue-300"
                             }`}
                           >
                             {transaction.source === "manual" ? "Manual Entry" : "Statement Upload"}
@@ -894,7 +893,6 @@ function Transactions() {
             </div>
           )}
         </div>
-      </div>
 
       {/* ====================================================== */}
       {/* ADD MANUAL TRANSACTION MODAL */}

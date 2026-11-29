@@ -179,81 +179,80 @@ function Budget() {
   );
 
   return (
-    <div className="min-h-full bg-[#f6f8fb] px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-[1500px]">
-        {/* Header */}
-        <div className="mb-7 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600">
-              Live Ledger Spending Control
-            </p>
-            <h1 className="text-3xl font-semibold tracking-tight text-[#07111f]">
-              Monthly Budget Limits
-            </h1>
-            <p className="mt-2 text-sm leading-6 text-slate-500">
-              Category caps auto-synced with recorded transactions and statement uploads.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={() => {
-                setChatPrompt(
-                  "Analyze my current monthly category budgets and transaction spending. Where am I overspending or under-budget?"
-                );
-                setIsChatOpen(true);
-              }}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100"
-            >
-              <BrainCircuit size={18} className="text-emerald-600" />
-              AI Budget Advisor
-            </button>
-
-            <button
-              type="button"
-              onClick={openAddModal}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#07111f] px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-[#102039]"
-            >
-              <Plus size={18} />
-              Set Category Limit
-            </button>
-          </div>
+    <div className="space-y-6 pb-12">
+      {/* Header */}
+      <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">
+            Live Ledger Spending Control
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight text-[#07111f] dark:text-white">
+            Monthly Budget Limits
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
+            Category caps auto-synced with recorded transactions and statement uploads.
+          </p>
         </div>
 
-        {/* Over-budget Alert Banner */}
-        {overBudgetCategories.length > 0 && (
-          <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-rose-200 bg-rose-50/80 p-4 text-rose-900 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
-                <AlertTriangle size={20} />
-              </div>
-              <div>
-                <p className="text-sm font-semibold">
-                  Budget Warning: {overBudgetCategories.length} {overBudgetCategories.length === 1 ? "category" : "categories"} exceeded cap
-                </p>
-                <p className="text-xs text-rose-700">
-                  {overBudgetCategories.map((b) => b.category).join(", ")} exceed planned limits based on recorded expenses.
-                </p>
-              </div>
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <button
+            type="button"
+            onClick={() => {
+              setChatPrompt(
+                "Analyze my current monthly category budgets and transaction spending. Where am I overspending or under-budget?"
+              );
+              setIsChatOpen(true);
+            }}
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70"
+          >
+            <BrainCircuit size={18} className="text-emerald-600 dark:text-emerald-400" />
+            AI Budget Advisor
+          </button>
+
+          <button
+            type="button"
+            onClick={openAddModal}
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#07111f] px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-[#102039]"
+          >
+            <Plus size={18} />
+            Set Category Limit
+          </button>
+        </div>
+      </div>
+
+      {/* Over-budget Alert Banner */}
+      {overBudgetCategories.length > 0 && (
+        <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-rose-200 bg-rose-50/80 p-4 text-rose-900 sm:flex-row sm:items-center sm:justify-between dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-200">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-300">
+              <AlertTriangle size={20} />
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setChatPrompt(
-                  `I have exceeded my spending limits in ${overBudgetCategories
-                    .map((b) => `${b.category} (${formatCurrency(b.spent)} / ${formatCurrency(b.limit)})`)
-                    .join(", ")}. What immediate adjustments should I make?`
-                );
-                setIsChatOpen(true);
-              }}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-rose-700"
-            >
-              <Sparkles size={14} />
-              Get Action Plan
-            </button>
+            <div>
+              <p className="text-sm font-semibold">
+                Budget Warning: {overBudgetCategories.length} {overBudgetCategories.length === 1 ? "category" : "categories"} exceeded cap
+              </p>
+              <p className="text-xs text-rose-700 dark:text-rose-300">
+                {overBudgetCategories.map((b) => b.category).join(", ")} exceed planned limits based on recorded expenses.
+              </p>
+            </div>
           </div>
-        )}
+          <button
+            type="button"
+            onClick={() => {
+              setChatPrompt(
+                `I have exceeded my spending limits in ${overBudgetCategories
+                  .map((b) => `${b.category} (${formatCurrency(b.spent)} / ${formatCurrency(b.limit)})`)
+                  .join(", ")}. What immediate adjustments should I make?`
+              );
+              setIsChatOpen(true);
+            }}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-rose-700 dark:bg-rose-600 dark:hover:bg-rose-500"
+          >
+            <Sparkles size={14} />
+            Get Action Plan
+          </button>
+        </div>
+      )}
 
         {/* Summary Metrics */}
         <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -428,7 +427,6 @@ function Budget() {
             </div>
           )}
         </div>
-      </div>
 
       {/* Add / Edit Budget Limit Modal */}
       {isModalOpen && (

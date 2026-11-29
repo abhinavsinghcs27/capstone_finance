@@ -251,11 +251,10 @@ function Portfolio() {
   }
 
   return (
-    <div className="min-h-full bg-[#f6f8fb] px-4 py-6 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-[1500px]">
-        {/* ====================================================== */}
-        {/* LIVE BENCHMARK TICKER BAR */}
-        {/* ====================================================== */}
+    <div className="space-y-6 pb-12">
+      {/* ====================================================== */}
+      {/* LIVE BENCHMARK TICKER BAR */}
+      {/* ====================================================== */}
         <div className="mb-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm scrollbar-none">
           <div className="flex items-center justify-between gap-6 min-w-[700px]">
             <div className="flex items-center gap-2 px-2 text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -737,7 +736,6 @@ function Portfolio() {
             </div>
           </div>
         )}
-      </div>
 
       {/* ====================================================== */}
       {/* ADD HOLDING MODAL */}
