@@ -98,6 +98,7 @@ function Signup() {
           <GoogleLogin
             onSuccess={handleGoogle}
             onError={() => setError("Google signup failed.")}
+            text="signup_with"
             width="100%"
           />
         </div>
