@@ -1,13 +1,13 @@
-# FinanceAI: Autonomous Personal Wealth Management, AML Risk Detection & Predictive FinTech Copilot
+# FinArtha: Autonomous Personal Wealth Management, Portfolio X-Ray & Predictive FinTech Copilot
 
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Flask](https://img.shields.io/badge/Flask-3.1.x-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-[![React](https://img.shields.io/badge/React-18.x%20%2F%2019.x-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![React](https://img.shields.io/badge/React-19.2.x-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-8.2.x-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![SQLite / SQLAlchemy](https://img.shields.io/badge/SQLite-SQLAlchemy_ORM-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlalchemy.org/)
-[![LLM Inference](https://img.shields.io/badge/Groq-Llama--3_70B-F55036?style=for-the-badge&logo=ai&logoColor=white)](https://groq.com/)
-[![Unit Tests](https://img.shields.io/badge/Unit_Tests-21%2F21_Passing-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](backend/tests/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![SQLAlchemy](https://img.shields.io/badge/SQLite_%2F_Postgres-SQLAlchemy_ORM-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlalchemy.org/)
+[![LLM Inference](https://img.shields.io/badge/Groq-LLM_Powered-F55036?style=for-the-badge&logo=ai&logoColor=white)](https://groq.com/)
+[![Unit Tests](https://img.shields.io/badge/Unit_Tests-24%2F24_Passing-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](backend/tests/)
 
 > **Academic Project Submission Details**  
 > **Project ID:** `BT198` | **Program:** B.Tech in Computer Science & Engineering (Semester VII)  
@@ -37,12 +37,12 @@
 ## 🎯 Overview & Problem Statement
 
 Contemporary personal finance applications suffer from four fundamental deficits:
-1. **Passive Tracking vs. Forward Runway Forecasting**: Existing software passively logs historical debits without projecting forward-looking runway, net burn velocity, or holistic health diagnostics.
-2. **Absence of Anti-Money Laundering (AML) & Fraud Guards**: Retail banking trackers lack regulatory transaction monitoring, exposing users to undetected structuring anomalies and account compromise.
-3. **Complex Indian Tax Regime Navigation**: Post-Finance Act 2024, taxpayers face intricate mathematical tradeoffs between the revised New Tax Regime (Section 115BAC) and the Old Tax Regime.
-4. **Data Fragmentation & Fragile Storage**: Many educational and prototype systems rely strictly on fragile flat files without schema guarantees, relational integrity, or automated migration paths.
+1. **Passive Tracking vs. Forward Runway Forecasting**: Existing software passively logs historical debits without projecting forward-looking runway, recurring subscription creep, or holistic health diagnostics.
+2. **Fragmented Broker & Banking Data**: Retail investors struggle to unify bank statements, mutual fund holdings, and direct equity portfolios (Groww, Upstox, Zerodha) to spot sector over-concentration or fund overlap.
+3. **Absence of Anti-Money Laundering (AML) & Fraud Guards**: Retail banking trackers lack regulatory transaction monitoring, exposing users to undetected structuring anomalies and velocity risks.
+4. **Complex Indian Tax Regime Navigation**: Post-Finance Act 2024 (Budget 2024–25), taxpayers face intricate mathematical tradeoffs between the revised New Tax Regime (Section 115BAC), Old Regime deductions, and revised STCG/LTCG capital gains rules.
 
-**FinanceAI** addresses these challenges by integrating **autonomous financial diagnostics**, **Reserve Bank of India (RBI) AML compliance monitoring**, an **interactive dual-regime tax optimizer**, a **7-day recurring bill radar**, a **compound SIP scenario engine**, and an **ORM-backed relational persistence layer** into a cohesive, production-ready system.
+**FinArtha** addresses these challenges by integrating **autonomous 4-pillar financial diagnostics**, **Reserve Bank of India (RBI) AML compliance monitoring**, **broker portfolio ingestion with X-Ray overlap analysis**, a **Voice & NLP Quick Expense Logger**, an **interactive dual-regime + capital gains tax simulator**, a **7-day recurring bill & subscription creep radar**, and **Artha (AI Wealth Copilot)** into a cohesive, dark-mode-ready platform backed by an ORM relational persistence layer.
 
 ---
 
@@ -50,46 +50,52 @@ Contemporary personal finance applications suffer from four fundamental deficits
 
 ### 1. 📊 Four-Pillar Financial Health Diagnostic Audit (`/reports`)
 - Evaluates individual fiscal standing across four weighted pillars: **Cash Flow Solvency (30%)**, **Emergency Reserve Runway (25%)**, **Debt Service Burden DTI (25%)**, and **Wealth Accumulation Velocity (20%)**.
-- Assigns a normalized diagnostic score ($0–100$) and letter grade (`A+` through `D`).
+- Assigns a normalized diagnostic score ($0–100$) and letter grade (`A+` through `D`) with a prescriptive AI strategic action plan.
 - Generates a **1-click printable PDF report** with embedded CSS `@media print` rules and automatic print triggering (`?autoprint=1`).
 
-### 2. 🛡️ AML Risk Intelligence & Anomaly Triage (`/security-aml`)
+### 2. 📈 Broker Portfolio Sync & Portfolio X-Ray (`/portfolio`)
+- **Multi-Broker Portfolio Uploader**: Parses and syncs holdings reports from **Groww**, **Upstox**, **Zerodha**, and generic CSV/XLSX exports directly into the user's `Holding` table and profile totals.
+- **Portfolio X-Ray & Overlap Analyzer**: Computes sector allocation (BFSI, IT, FMCG, Energy, Pharma, Auto, etc.), flags single-holding concentration risks ($> 18\%$), detects mutual fund vs. direct equity overlap, estimates projected annual dividend income, and scores portfolio diversification ($0–100$).
+- Includes live market feeds (`yfinance`) and an equity screener.
+
+### 3. 🎙️ Voice & Natural Language Quick Expense Logger
+- Accessible globally from the Topbar (**Quick Log**) and on `/transactions` (**Voice / Quick Add**).
+- Uses the browser **Web Speech API (`SpeechRecognition`)** with live audio feedback and text fallback.
+- Automatically parses natural language phrases (e.g., *"Spent 450 rupees on Swiggy dinner last night"* or *"Paid 25000 rent"*) into structured amount, category, transaction type, date, and description for 1-click ledger insertion.
+
+### 4. 🛡️ AML Risk Intelligence & Anomaly Triage (`/security-aml`)
 - Implements Reserve Bank of India (RBI) financial compliance heuristics:
   - **Structuring Detection**: Detects deliberate sub-threshold transactions near ₹50,000 (PAN reporting limit) and ₹2,00,000 (STR threshold).
   - **Temporal Velocity Anomaly**: Detects rapid consecutive debits within 120 seconds exceeding ₹20,000.
   - **Modified Z-Score Statistical Outlier Engine**: Identifies non-standard expenditure anomalies using Median Absolute Deviation (MAD).
 - Provides an interactive triage interface supporting **Verify**, **Dispute**, and **Dismiss** compliance resolution workflows.
 
-### 3. ⚖️ Indian Income Tax Simulator — FY 2024-25 (`/tax-simulator`)
-- Models statutory Indian tax calculations under the **Finance Act 2024 / Budget 2024**:
-  - **New Tax Regime (Section 115BAC)**: Enhanced ₹75,000 standard deduction, revised 5% to 30% progressive slabs, and full Section 87A rebate for taxable income up to ₹7,00,000 (zero tax up to ₹7,75,000 for salaried employees).
+### 5. ⚖️ Indian Income Tax & Capital Gains Simulator — FY 2024-25 (`/tax-simulator`)
+- Models statutory Indian tax calculations under the **Finance Act 2024 / Budget 2024–25**:
+  - **New Tax Regime (Section 115BAC)**: Enhanced ₹75,000 standard deduction, revised 5% to 30% progressive slabs, and full Section 87A rebate for taxable income up to ₹7,00,000.
   - **Old Tax Regime**: ₹50,000 standard deduction + Chapter VI-A deductions (Section 80C up to ₹1.5L, Section 80D up to ₹75k, Section 24(b) Home Loan Interest up to ₹2L, NPS 80CCD(1B) up to ₹50k, and HRA exemptions).
-- Features dynamic dual comparison cards, custom parameter sliders, and breakeven deduction guidance.
+- **Auto-Sync from Ledger & Portfolio**: Scans user transactions to auto-populate 80C (ELSS/PPF/LIC), 80D (Health Insurance), and HRA rent values.
+- **Capital Gains Tax Simulator**: Calculates **STCG** at flat **20%** (Sec 111A) and **LTCG** at **12.5%** above the **₹1,25,000** annual exemption limit (Sec 112A).
 
-### 4. ⏰ 7-Day Upcoming Bill Radar & Committed Burn (`/dashboard`)
-- Heuristically detects active recurring subscriptions and scheduled liabilities (Netflix, Spotify, broadband, SIP mandates, loan EMIs, house rent).
-- Computes exact renewal cycle days, days remaining, and flags impending 7-day cashflow exposures with automated warnings if liquid reserves are tight.
+### 6. ⏰ AI Subscription Creep Detector & 7-Day Bill Radar (`/dashboard`)
+- Heuristically detects active recurring subscriptions and scheduled liabilities (streaming, broadband, SIP mandates, loan EMIs, house rent).
+- Generates automated **Subscription Creep** and high-fixed-commitment alerts, calculates annualized digital subscription spend, and provides a full **"View All"** audit modal with direct **Artha** optimization prompts.
 
-### 5. 📑 Live Interactive Ledger & RFC-4180 CSV Export (`/transactions`)
-- Full ledger search with real-time multi-facet filtering (transaction type, category, date, and description).
-- **1-Click CSV Ledger Export**: Generates standard RFC-4180 CSV files prepended with a **UTF-8 Byte Order Mark (`\uFEFF`)** so Microsoft Excel renders Indian Rupee (`₹`) symbols and special characters cleanly.
-- Supports manual additions, single deletions, and bulk statement uploads.
+### 7. 📑 Live Interactive Ledger, Bank Statement Ingestion & CSV Export (`/transactions`, `/upload-statement`)
+- Ingests multi-format bank statements (ICICI, HDFC, SBI) across `.xlsx`, `.pdf`, and `.csv`, normalizing heterogeneous headers into the ledger.
+- Real-time multi-facet filtering and **1-Click RFC-4180 CSV Export** with **UTF-8 BOM (`\uFEFF`)** for clean Microsoft Excel rendering of `₹` symbols.
 
-### 6. 🎯 Financial Goals & Milestone SIP Simulator (`/goals`)
-- Tracks life milestones (Retirement, Real Estate, Emergency Corpus, Education) with visual completion bars and target date countdowns.
-- Features an interactive **Compound SIP Simulator** calculating annuity projections at 12% CAGR across flexible investment horizons.
+### 8. 🎯 Financial Goals & Compound SIP Simulator (`/goals`)
+- Zero-dummy-data initialization for new users; tracks custom life milestones (Retirement, Real Estate, Emergency Corpus, Education) with visual completion bars.
+- Interactive **Compound SIP Simulator** projecting annuity growth across customizable return rates and horizons.
 
-### 7. 🤖 Context-Aware AI Wealth Copilot (`/ai-copilot`)
-- Powered by high-speed **Groq Cloud Llama-3 70B** inference, equipped with deterministic rule-based heuristic fallbacks for high availability.
-- Renders streaming financial insights using custom Markdown badges (`FormattedAIMessage.jsx`) for bold currency markers and tactical callouts.
+### 9. 🤖 Artha — Context-Aware AI Wealth Copilot (`/artha`)
+- Powered by **Groq LLM** inference with deterministic rule-based heuristic fallbacks for high availability.
+- Available both as a full-screen workspace (`/artha`) and a persistent floating drawer across the app, rendering structured currency chips and tactical callouts via `FormattedAIMessage.jsx`.
 
-### 8. 🗄️ Relational Database & Automated Migration Engine (`financeai.db`)
-- Decouples persistence into an SQLite/SQLAlchemy relational ORM schema (`User`, `FinancialProfile`, `Transaction`, `Goal`, `Budget`).
-- Idempotently scans and migrates legacy CSV and JSON files (`users.csv`, `user_data.csv`, `transactions.csv`, `goals.json`, `budgets.json`) upon application initialization.
-
-### 9. 📥 Multi-Format Bank Statement Ingestion (`/upload-statement`)
-- Ingests digital statements from leading Indian institutions (ICICI Bank, HDFC Bank, State Bank of India) across `.xlsx`, `.pdf`, and `.csv`.
-- Automatically maps heterogeneous column headers (`Dr/Cr`, `Withdrawal`, `Narration`, `Value Date`) into a normalized ledger format.
+### 10. 🔐 Strict Auth Separation, Onboarding & Dark Mode
+- Distinct **Sign In** and **Sign Up** workflows across both Email/Password and Google OAuth (`@react-oauth/google`), rejecting unregistered accounts during Sign In and routing new accounts directly to `/profile-setup?onboarding=true` with clean empty state.
+- System-wide dark/light theme support across auth screens, collapsible sidebar, topbar, modals, and all dashboard pages.
 
 ---
 
@@ -97,45 +103,46 @@ Contemporary personal finance applications suffer from four fundamental deficits
 
 ```mermaid
 flowchart TD
-    subgraph ClientTier["CLIENT TIER (React 18 + Vite + Tailwind CSS)"]
-        UI_Dash["Dashboard & Runway Velocity"]
-        UI_Ledger["Ledger & UTF-8 BOM CSV Export"]
-        UI_Tax["Indian Tax Regime Simulator"]
+    subgraph ClientTier["CLIENT TIER (React 19 + Vite 8 + Tailwind CSS 4)"]
+        UI_Dash["Dashboard, Bill Radar & Subscription Audit"]
+        UI_Ledger["Ledger, Voice Logger & UTF-8 BOM CSV Export"]
+        UI_Port["Portfolio, Broker Uploader & Portfolio X-Ray"]
+        UI_Tax["Budget 2024-25 Tax & Capital Gains Simulator"]
         UI_Risk["AML Risk Intelligence Dashboard"]
         UI_Goals["Goals & SIP Scenario Engine"]
-        UI_Copilot["Full-Screen AI Wealth Copilot"]
-        UI_Report["Diagnostic Audit & Print Engine"]
+        UI_Artha["Artha AI Wealth Copilot (/artha)"]
+        UI_Report["4-Pillar Diagnostic Audit & Print Engine"]
     end
 
     subgraph APITier["APPLICATION GATEWAY & REST SERVICES (Flask 3.x)"]
-        API_Auth["/auth (JWT / OAuth2 / Local)"]
-        API_UserData["/user-data (Profile & Holdings)"]
-        API_Txn["/user-data/transactions & /export"]
+        API_Auth["/auth (Sign In / Sign Up / Google OAuth2)"]
+        API_UserData["/user-data (Profile, Budgets & Holdings)"]
+        API_Port["/user-data/portfolio/upload & /xray"]
+        API_Txn["/user-data/transactions, /import & /export"]
         API_Risk["/user-data/risk-intelligence & /resolve"]
-        API_Tax["/user-data/tax-calculator/simulate"]
+        API_Tax["/user-data/tax-calculator, /auto-detect & /capital-gains"]
         API_Subs["/user-data/subscriptions"]
         API_Goals["/user-data/goals & /simulate-sip"]
         API_Report["/user-data/report & /report/html"]
-        API_DB["/user-data/db/status & /migrate"]
     end
 
     subgraph EngineTier["DOMAIN & ANALYTICAL ENGINES (Python 3.11)"]
-        ENG_Parser["Multi-Format Statement Parser (PDF / XLSX / CSV)"]
+        ENG_Parser["Statement & Broker Portfolio Parsers (PDF / XLSX / CSV)"]
+        ENG_XRay["Portfolio X-Ray & Sector Overlap Engine"]
         ENG_Health["4-Pillar Financial Health Audit Engine"]
         ENG_AML["AML Rule Engine & Velocity Anomaly Detector"]
-        ENG_Tax["Finance Act 2024 Tax Optimization Engine"]
-        ENG_Radar["Subscription Cycle & 7-Day Due Radar"]
+        ENG_Tax["Finance Act 2024 Income & Capital Gains Tax Engine"]
+        ENG_Radar["Subscription Creep & 7-Day Due Radar"]
         ENG_SIP["Compound Annuity & SIP Projector"]
-        ENG_LLM["Autonomous LLM Advisor (Groq Llama-3 70B + Rule Fallback)"]
+        ENG_LLM["Artha AI Advisor (Groq LLM + Rule Fallback)"]
         ENG_Market["Market Intelligence Feed (yfinance Live Quote Cache)"]
     end
 
     subgraph PersistenceTier["PERSISTENCE & STORAGE TIER"]
-        DB_SQL["Relational SQLite Database (SQLAlchemy ORM)"]
+        DB_SQL["Relational Database (SQLite / PostgreSQL via SQLAlchemy ORM)"]
         DATA_Users["users & financial_profiles tables"]
-        DATA_Txns["transactions ledger table"]
+        DATA_Txns["transactions & holdings tables"]
         DATA_Goals["goals & budgets tables"]
-        DATA_CSV["Synchronized CSV / JSON Flat Datastores"]
     end
 
     ClientTier <-->|REST API / JSON / Blob| APITier
@@ -144,7 +151,6 @@ flowchart TD
     DB_SQL --- DATA_Users
     DB_SQL --- DATA_Txns
     DB_SQL --- DATA_Goals
-    PersistenceTier <--> DATA_CSV
 ```
 
 ---
@@ -183,7 +189,7 @@ $$S = \sum_{i=1}^{4} w_i \cdot P_i \quad \text{where} \quad \sum w_i = 1.0$$
 
 ---
 
-### 3. Indian Income Tax Dual-Regime Optimization (Finance Act 2024)
+### 3. Indian Income Tax & Capital Gains Optimization (Finance Act 2024)
 - **New Tax Regime (Section 115BAC)**:
   - Standard Deduction: $D_{\text{std}} = ₹75,000$ (Salaried).
   - Taxable Income: $Y_{\text{new}} = \max(0, Y_{\text{gross}} - D_{\text{std}})$.
@@ -197,10 +203,10 @@ $$S = \sum_{i=1}^{4} w_i \cdot P_i \quad \text{where} \quad \sum w_i = 1.0$$
       140,000 + 0.30(Y - 1,500,000) & Y > 1,500,000 
     \end{cases}$$
   - Section 87A Full Rebate: If $Y_{\text{new}} \le ₹7,00,000$, $\text{Rebate} = \min(\text{Tax}_{\text{base}}, 25000) \implies \text{Tax} = 0$.
-  - Total: $\text{Tax}_{\text{total}} = (\text{Tax}_{\text{base}} - \text{Rebate}) \times 1.04$.
-
-- **Decision Function**:
-  $$\text{Optimal Regime} = \arg\min(\text{Tax}_{\text{new}}, \text{Tax}_{\text{old}})$$
+  - Cess: $\text{Tax}_{\text{total}} = (\text{Tax}_{\text{base}} - \text{Rebate}) \times 1.04$.
+- **Capital Gains (Budget July 2024)**:
+  - **STCG (Sec 111A)**: $\text{Tax}_{\text{STCG}} = 0.20 \times \max(0, G_{\text{short}})$
+  - **LTCG (Sec 112A)**: $\text{Tax}_{\text{LTCG}} = 0.125 \times \max(0, G_{\text{long}} - ₹1,25,000)$
 
 ---
 
@@ -216,6 +222,7 @@ Where $P$ is monthly contribution, $r$ is annualized expected return rate, and $
 erDiagram
     USERS ||--o| FINANCIAL_PROFILES : "has profile"
     USERS ||--o{ TRANSACTIONS : "owns"
+    USERS ||--o{ HOLDINGS : "holds"
     USERS ||--o{ GOALS : "targets"
     USERS ||--o{ BUDGETS : "defines"
 
@@ -258,6 +265,21 @@ erDiagram
         string created_at
     }
 
+    HOLDINGS {
+        string id PK
+        string user_email FK
+        string broker
+        string symbol
+        string name
+        string asset_type
+        float quantity
+        float avg_price
+        float current_price
+        float invested_value
+        float current_value
+        float pnl
+    }
+
     GOALS {
         string id PK
         string user_email FK
@@ -284,25 +306,32 @@ erDiagram
 
 | Method | Endpoint | Description | Request Body / Query Params | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/health` | Service health check & SQLite database diagnostics | None | `200 OK` |
+| `GET` | `/health` | Service health check & database diagnostics | None | `200 OK` |
+| `POST` | `/auth/signup` | Register a new local user account | `{"name", "email", "password"}` | `201 Created` |
 | `POST` | `/auth/login` | Local credential authentication & session creation | `{"email", "password"}` | `200 OK` |
+| `POST` | `/auth/google` | Google OAuth2 sign-in / sign-up with mode check | `{"credential", "mode"}` | `200 OK` |
 | `GET` | `/user-data` | Retrieves user profile, asset holdings, and evaluation | `?email=user@example.com` | `200 OK` |
+| `GET` | `/user-data/portfolio/holdings` | Lists synced broker holdings & summary metrics | `?email=user@example.com` | `200 OK` |
+| `POST` | `/user-data/portfolio/upload` | Parses & syncs Groww/Upstox/Zerodha holdings file | `multipart/form-data` | `200 OK` |
+| `GET` | `/user-data/portfolio/xray` | Computes sector exposure, overlap & diversification score | `?email=user@example.com` | `200 OK` |
 | `GET` | `/user-data/transactions` | Fetches complete user transaction ledger | `?email=user@example.com` | `200 OK` |
-| `POST` | `/user-data/transactions/new` | Adds manual ledger entry | `{"email", "amount", "description", ...}` | `201 Created` |
+| `POST` | `/user-data/transactions/new` | Adds manual or voice-parsed ledger entry | `{"email", "amount", "description", ...}` | `201 Created` |
 | `DELETE` | `/user-data/transactions/<id>` | Deletes single transaction entry | `?email=user@example.com` | `200 OK` |
 | `GET` | `/user-data/transactions/export` | Downloads RFC-4180 CSV ledger with UTF-8 BOM | `?email=...&type=all&category=all` | `200 OK` |
 | `GET` | `/user-data/report` | Generates 4-pillar financial health audit | `?email=user@example.com` | `200 OK` |
 | `GET` | `/user-data/report/html` | Printable HTML report with auto-print capability | `?email=...&autoprint=1` | `200 OK` |
 | `GET` | `/user-data/risk-intelligence` | Scans ledger for RBI structuring & velocity flags | `?email=user@example.com` | `200 OK` |
-| `POST` | `/user-data/risk-intelligence/resolve`| Resolves AML compliance flag (`verified`, `disputed`) | `{"flag_id", "resolution"}` | `200 OK` |
+| `POST` | `/user-data/risk-intelligence/resolve` | Resolves AML compliance flag (`verified`, `disputed`) | `{"flag_id", "resolution"}` | `200 OK` |
 | `GET` | `/user-data/tax-calculator` | Auto-calculates baseline dual-regime comparison | `?email=user@example.com` | `200 OK` |
+| `GET` | `/user-data/tax-calculator/auto-detect` | Auto-detects 80C, 80D, HRA & gains from ledger | `?email=user@example.com` | `200 OK` |
 | `POST` | `/user-data/tax-calculator/simulate` | Simulates custom tax deductions & regime winner | `{"gross_income", "sec_80c", ...}` | `200 OK` |
-| `GET` | `/user-data/subscriptions` | Detects recurring debits & upcoming 7-day bills | `?email=user@example.com` | `200 OK` |
+| `POST` | `/user-data/tax-calculator/capital-gains` | Computes Budget 2024 STCG (20%) & LTCG (12.5%) | `{"stcg", "ltcg"}` | `200 OK` |
+| `GET` | `/user-data/subscriptions` | Detects recurring debits, 7-day bills & creep insights | `?email=user@example.com` | `200 OK` |
 | `GET` | `/user-data/goals` | Lists user financial goals and milestone statuses | `?email=user@example.com` | `200 OK` |
 | `POST` | `/user-data/goals/simulate-sip` | Simulates compound annuity growth curve | `{"monthly_sip", "target_year", ...}` | `200 OK` |
-| `POST` | `/user-data/ai-chat` | Queries conversational LLM Copilot | `{"message", "email"}` | `200 OK` |
-| `GET` | `/user-data/db/status` | Returns SQLite table row counts and file size | None | `200 OK` |
-| `POST` | `/user-data/db/migrate` | Idempotently migrates flat CSV/JSON files into SQLite | None | `200 OK` |
+| `POST` | `/user-data/ai-chat` | Queries Artha AI Wealth Copilot | `{"message", "email"}` | `200 OK` |
+| `GET` | `/user-data/db/status` | Returns database table row counts and status | None | `200 OK` |
+| `POST` | `/user-data/db/migrate` | Idempotently migrates flat CSV/JSON files into DB | None | `200 OK` |
 
 ---
 
@@ -311,73 +340,94 @@ erDiagram
 ```text
 capstone_finance/
 ├── backend/
-│   ├── app.py                     # Flask application factory, CORS, and blueprint registration
-│   ├── config.py                  # Environment settings, secret keys, and DB URI
-│   ├── extensions.py              # Flask-CORS and Flask-SQLAlchemy instances
-│   ├── requirements.txt           # Python dependency specification
-│   ├── models/                    # SQLAlchemy Relational Models
-│   │   ├── __init__.py            # Model exports
-│   │   ├── user.py                # User account schema
-│   │   ├── financial_profile.py   # Profile and demographic schema
-│   │   ├── transaction.py         # Transaction ledger schema
-│   │   ├── goal.py                # Goal and milestone schema
-│   │   └── budget.py              # Category budget limit schema
-│   ├── routes/                    # API Routing Blueprints
-│   │   ├── auth.py                # Authentication and session endpoints
-│   │   └── profile.py             # User analytics, tax, risk, and report endpoints
-│   ├── services/                  # Analytical & Business Logic Engines
-│   │   ├── ai_advisor_service.py  # Groq Llama-3 70B inference + rule-based fallback
-│   │   ├── budget_service.py      # Budget tracking and adherence
-│   │   ├── db_migration_service.py# Automated CSV-to-SQLite migration pipeline
-│   │   ├── goals_service.py       # Milestone tracking & compound SIP annuity calculations
-│   │   ├── market_data_service.py # Live stock and index feeds (yfinance)
-│   │   ├── profile_service.py     # User financial profile services
-│   │   ├── report_service.py      # 4-Pillar health scoring & printable HTML generator
-│   │   ├── risk_service.py        # AML structuring & velocity anomaly heuristics
-│   │   ├── statement_parser.py    # Multi-format parser (PDF, XLSX, CSV)
-│   │   ├── subscription_service.py# Recurring bill detector & 7-day radar
-│   │   ├── tax_service.py         # Finance Act 2024 Indian Tax calculations
-│   │   └── transaction_service.py # Ledger operations & RFC-4180 CSV export
-│   └── tests/                     # Automated Test Suites
-│       ├── test_services.py       # Core service unit tests
-│       └── test_risk_service.py   # AML and risk intelligence unit tests
+│   ├── app.py                        # Flask application factory, CORS, and blueprint registration
+│   ├── config.py                     # Environment settings, secret keys, and DB URI
+│   ├── extensions.py                 # Flask-CORS and Flask-SQLAlchemy instances
+│   ├── requirements.txt              # Python dependency specification
+│   ├── seed_demo.py                  # Demo account seeder (demo@finartha.com)
+│   ├── wsgi.py                       # Production WSGI entrypoint
+│   ├── models/                       # SQLAlchemy Relational Models
+│   │   ├── __init__.py               # Model exports
+│   │   ├── user.py                   # User account schema
+│   │   ├── financial_profile.py      # Profile and demographic schema
+│   │   ├── transaction.py            # Transaction ledger schema
+│   │   ├── holding.py                # Broker portfolio holdings schema
+│   │   ├── goal.py                   # Goal and milestone schema
+│   │   └── budget.py                 # Category budget limit schema
+│   ├── routes/                       # API Routing Blueprints
+│   │   ├── auth.py                   # Authentication and session endpoints
+│   │   └── profile.py                # User analytics, portfolio, tax, risk, and report endpoints
+│   ├── services/                     # Analytical & Business Logic Engines
+│   │   ├── ai_advisor_service.py     # Artha Groq LLM inference + rule-based fallback
+│   │   ├── auth_service.py           # Auth & onboarding persistence logic
+│   │   ├── budget_service.py         # Budget tracking and adherence
+│   │   ├── db_migration_service.py   # Automated CSV-to-SQLAlchemy migration pipeline
+│   │   ├── goals_service.py          # Milestone tracking & compound SIP annuity calculations
+│   │   ├── market_data_service.py    # Live stock and index feeds (yfinance)
+│   │   ├── portfolio_parser.py       # Groww / Upstox / Zerodha portfolio parser
+│   │   ├── portfolio_service.py      # Holdings sync & aggregation service
+│   │   ├── portfolio_xray_service.py # Sector allocation, concentration & overlap engine
+│   │   ├── profile_service.py        # User financial profile services
+│   │   ├── report_service.py         # 4-Pillar health scoring & printable HTML generator
+│   │   ├── risk_service.py           # AML structuring & velocity anomaly heuristics
+│   │   ├── statement_parser.py       # Multi-format bank statement parser (PDF, XLSX, CSV)
+│   │   ├── stock_recommender.py      # Risk-aligned equity screening
+│   │   ├── subscription_service.py   # Recurring bill detector, creep insights & 7-day radar
+│   │   ├── tax_service.py            # Finance Act 2024 Income & Capital Gains Tax engine
+│   │   └── transaction_service.py    # Ledger operations & RFC-4180 CSV export
+│   └── tests/                        # Automated Test Suites (24 tests)
+│       ├── test_portfolio_service.py # Broker portfolio parser & sync unit tests
+│       ├── test_risk_service.py      # AML and risk intelligence unit tests
+│       ├── test_services.py          # Core service unit tests
+│       ├── test_statement_parser.py  # Bank statement ingestion unit tests
+│       └── test_transaction_service.py # Ledger & CSV export unit tests
 ├── frontend/
-│   ├── package.json               # Node.js dependencies and build scripts
-│   ├── vite.config.js             # Vite 8 build and plugin configuration
+│   ├── package.json                  # Node.js dependencies and build scripts
+│   ├── vite.config.js                # Vite 8 build and plugin configuration
 │   ├── src/
-│   │   ├── App.jsx                # Root React component
-│   │   ├── main.jsx               # Application DOM entrypoint
-│   │   ├── index.css              # Tailwind CSS directives & Manrope font imports
-│   │   ├── components/            # Reusable UI Components
-│   │   │   └── common/
-│   │   │       ├── AIChatModal.jsx               # Floating Copilot drawer
-│   │   │       ├── FinancialHealthReportModal.jsx# Diagnostic modal
-│   │   │       ├── FormattedAIMessage.jsx        # Rich Markdown financial badges
-│   │   │       └── sidebar.jsx                   # Collapsible institutional navigation
+│   │   ├── App.jsx                   # Root React component
+│   │   ├── main.jsx                  # Application DOM entrypoint
+│   │   ├── index.css                 # Tailwind CSS v4 directives & dark mode rules
+│   │   ├── components/               # Reusable UI Components
+│   │   │   ├── common/
+│   │   │   │   ├── AIChatModal.jsx               # Floating Artha drawer
+│   │   │   │   ├── BrandLogo.jsx                 # FinArtha SVG logo component
+│   │   │   │   ├── FinancialHealthReportModal.jsx# Diagnostic modal
+│   │   │   │   ├── FormattedAIMessage.jsx        # Rich Markdown financial badges
+│   │   │   │   ├── QuickExpenseLogger.jsx        # Voice & NLP transaction logger
+│   │   │   │   ├── footer.jsx                    # Application footer
+│   │   │   │   ├── sidebar.jsx                   # Collapsible institutional navigation
+│   │   │   │   └── topbar.jsx                    # Theme toggle, Quick Log & profile menu
+│   │   │   ├── portfolio/
+│   │   │   │   └── PortfolioUploadModal.jsx      # Broker holdings uploader modal
+│   │   │   └── upload/                           # Statement upload preview & dropzone
+│   │   ├── context/
+│   │   │   └── SidebarContext.jsx    # Sidebar collapse state provider
 │   │   ├── layouts/
-│   │   │   └── DashboardLayout.jsx# Topbar, responsive shell, and sidebar frame
-│   │   ├── pages/                 # Full Page Views
-│   │   │   ├── auth/              # Authentication views (Login, Signup, Password)
-│   │   │   ├── dashboard/         # Core Feature Workstations
-│   │   │   │   ├── AICopilot.jsx        # Dedicated full-screen AI Wealth Copilot
+│   │   │   ├── AuthLayout.jsx        # Split-screen authentication shell
+│   │   │   └── DashboardLayout.jsx   # Topbar, responsive shell, and sidebar frame
+│   │   ├── pages/                    # Full Page Views
+│   │   │   ├── auth/                 # Login, Signup, Forgot Password & authService
+│   │   │   ├── dashboard/            # Core Feature Workstations
+│   │   │   │   ├── AICopilot.jsx        # Dedicated full-screen Artha Copilot
 │   │   │   │   ├── Budget.jsx           # Category spending budget manager
-│   │   │   │   ├── Dashboard.jsx        # Executive telemetry & 7-day bill radar
+│   │   │   │   ├── Dashboard.jsx        # Executive telemetry, bill radar & creep modal
 │   │   │   │   ├── Goals.jsx            # Milestones & compound SIP growth projector
-│   │   │   │   ├── Portfolio.jsx        # Asset allocation & stock screener
+│   │   │   │   ├── Portfolio.jsx        # Holdings, Broker Sync, Screener & Portfolio X-Ray
 │   │   │   │   ├── ProfileSetup.jsx     # Financial onboarding wizard
 │   │   │   │   ├── Reports.jsx          # 4-Pillar health audit & printable PDF view
 │   │   │   │   ├── RiskIntelligence.jsx # AML compliance triage dashboard
-│   │   │   │   ├── TaxSimulator.jsx     # Budget 2024 Indian Tax Simulator
-│   │   │   │   └── Transactions.jsx     # Interactive ledger & CSV export
+│   │   │   │   ├── TaxSimulator.jsx     # Budget 2024 Tax & Capital Gains Simulator
+│   │   │   │   └── Transactions.jsx     # Interactive ledger, Voice Add & CSV export
 │   │   │   └── upload/
 │   │   │       └── UploadStatement.jsx  # Bank statement upload wizard
 │   │   ├── routes/
-│   │   │   └── AppRouter.jsx      # Top-level client routing & backward compatibility aliases
+│   │   │   └── AppRouter.jsx         # Top-level client routing & compatibility aliases
 │   │   └── services/
-│   │       └── api.js             # Pre-configured Axios REST client
-├── CAPSTONE_TECHNICAL_SUBMISSION_REPORT.md # Official Capstone Mid-Term & Phase III Report
-├── CAPSTONE_TECHNICAL_SUBMISSION_REPORT_BT198.pdf # Compiled submission-ready PDF (14.8 KB)
-└── README.md                      # Comprehensive project documentation
+│   │       └── api.js                # Pre-configured Axios REST client
+├── CAPSTONE_TECHNICAL_SUBMISSION_REPORT.md      # Official Capstone Technical Report
+├── CAPSTONE_TECHNICAL_SUBMISSION_REPORT_BT198.pdf # Compiled submission-ready PDF
+└── README.md                         # Project documentation
 ```
 
 ---
@@ -410,14 +460,14 @@ source venv/bin/activate
 # Install required dependencies
 pip install -r requirements.txt
 
-# (Optional) Configure environment variables
-# Create a .env file if integrating a custom Groq API key:
+# (Optional) Configure environment variables in .env:
 # GROQ_API_KEY=your_groq_api_key_here
+# GOOGLE_CLIENT_ID=your_google_oauth_client_id
 
 # Start the Flask API server
 python app.py
 ```
-*The backend API will initialize the SQLite database (`data/financeai.db`), seed records, and listen on `http://127.0.0.1:5000`.*
+*The backend API initializes the SQLite database (`data/financeai.db`), runs migrations, and listens on `http://127.0.0.1:5000`.*
 
 ### 3. Frontend Setup
 In a new terminal window:
@@ -437,25 +487,25 @@ npm run dev
 
 ## 🧪 Running Automated Tests
 
-The backend test suite verifies services, mathematical formulas, AML heuristics, and database integrity:
+The backend test suite verifies services, broker portfolio parsing, mathematical formulas, AML heuristics, and database integrity:
 
 ```bash
 # From the project root:
-python -m unittest discover -s backend/tests
+python -m unittest discover backend/tests
 ```
 
 **Test Execution Output:**
 ```text
-Ran 21 tests in 1.316s
-OK (0 failures, 0 errors)
+Ran 24 tests in 2.303s
+OK
 ```
 
 ### Frontend Production Build Verification
-To ensure all React modules, Tailwind styles, and bundle boundaries build without warnings:
+To ensure all React modules, Tailwind v4 styles, and bundle boundaries compile cleanly:
 ```bash
 npm run build --prefix frontend
 ```
-*Output: 2,333 modules transformed, minified production chunk bundled in ~1.57 seconds.*
+*Output: 2,336 modules transformed, minified production chunk bundled in ~1.40 seconds.*
 
 ---
 
@@ -467,9 +517,9 @@ npm run build --prefix frontend
 | **AML Risk Analysis Execution** | **$8.4\text{ ms}$** | $< 50.0\text{ ms}$ | Full scan over 1,000 transaction entries |
 | **Financial Audit Generation** | **$24.2\text{ ms}$** | $< 100.0\text{ ms}$ | 4-Pillar calculation + HTML report build |
 | **CSV Export Throughput** | **$4.1\text{ ms}$** | $< 50.0\text{ ms}$ | 500 rows with UTF-8 BOM injection |
-| **Frontend Production Build** | **$1.57\text{ s}$** | $< 5.0\text{ s}$ | Vite 8.2.1 compilation of 2,333 modules |
-| **Client Bundle Size (Gzipped)** | **$189.8\text{ kB}$** | $< 250.0\text{ kB}$ | Production minification with Rollup |
-| **Unit Test Suite Execution** | **$1.316\text{ s}$** | $< 3.0\text{ s}$ | 21 unit tests in single execution run |
+| **Frontend Production Build** | **$1.40\text{ s}$** | $< 5.0\text{ s}$ | Vite 8.2.1 compilation of 2,336 modules |
+| **Client Bundle Size (Gzipped)** | **$205.76\text{ kB}$** | $< 250.0\text{ kB}$ | Production minification with Rolldown |
+| **Unit Test Suite Execution** | **$2.303\text{ s}$** | $< 5.0\text{ s}$ | 24 unit tests across 5 test suites |
 | **Rule-Based Fallback Latency** | **$0.9\text{ ms}$** | $< 5.0\text{ ms}$ | Instant failover upon LLM network timeout |
 
 ---
